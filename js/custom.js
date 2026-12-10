@@ -454,8 +454,6 @@ function renderSlide(item, isActive) {
     </div>`;
 }
 
-const embedUrl = `https://youtube-nocookie.com{encodeURIComponent(item.youtubeId)}?rel=0`;
-
 
 const GALLERIES = {
   stagnation: {
@@ -534,7 +532,7 @@ document.querySelectorAll(".card-gallery-trigger").forEach((trigger) => {
 
           const iframe = document.createElement("iframe");
           
-          iframe.dataset.src = `https://youtube-nocookie.com{encodeURIComponent(item.youtubeId)}?rel=0`;
+          iframe.dataset.src = `https://youtube-nocookie.com/embed/${encodeURIComponent(item.youtubeId)}?rel=0`
           iframe.title = item.title || gallery.title;
           iframe.allow =
             "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
