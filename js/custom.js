@@ -456,19 +456,20 @@ function renderSlide(item, isActive) {
 
 //For project gallery
 
+// For project gallery
+
 const GALLERIES = {
   stagnation: {
     title: "Stagnation",
     items: [
       { type: "image", src: "./img/projects/stagnation/Stagnation_MediaPost.jpg" },
-      { type: "image", src: "./img/projects/stagnation/level_01.png"},
-      { type: "image", src: "./img/projects/stagnation/level2.png"},
-      { type: "image", src: "./img/projects/stagnation/level3.png"},
-      { type: "image", src: "./img/projects/stagnation/bosslevel.png"},
-      { type: "image", src: "./img/projects/stagnation/spritesheets.png"},
-      { type: "image", src: "./img/projects/stagnation/tilesets.png"},
+      { type: "image", src: "./img/projects/stagnation/level_01.png" },
+      { type: "image", src: "./img/projects/stagnation/level2.png" },
+      { type: "image", src: "./img/projects/stagnation/level3.png" },
+      { type: "image", src: "./img/projects/stagnation/bosslevel.png" },
+      { type: "image", src: "./img/projects/stagnation/spritesheets.png" },
+      { type: "image", src: "./img/projects/stagnation/tilesets.png" },
       { type: "youtube", youtubeId: "FHzIM2Do2sk", title: "Trailer", caption: "Trailer" }
-
     ]
   },
   bygonebugs: {
@@ -480,7 +481,7 @@ const GALLERIES = {
     ]
   },
   strandedonlingas: {
-    title: "Strandad On Lingas",
+    title: "Stranded On Lingas",
     items: [
       { type: "image", src: "./img/projects/stagnation/Stagnation_MediaPost.jpg", alt: "Stagnation media post", caption: "Stagnation" },
       { type: "image", src: "./img/projects/stagnation/sample-02.jpg", alt: "Project screenshot 2", caption: "Shot 2" }
@@ -492,10 +493,8 @@ const GALLERIES = {
       { type: "image", src: "./img/projects/stagnation/Stagnation_MediaPost.jpg", alt: "Stagnation media post", caption: "Stagnation" },
       { type: "image", src: "./img/projects/stagnation/sample-02.jpg", alt: "Project screenshot 2", caption: "Shot 2" }
     ]
-  },
+  }
 };
-
-
 
 const modalEl = document.getElementById("galleryModal");
 const modalTitle = document.getElementById("galleryModalLabel");
@@ -525,15 +524,17 @@ document.querySelectorAll(".card-gallery-trigger").forEach((trigger) => {
     carouselInner.replaceChildren(
       ...gallery.items.map((item, i) => {
         const slide = document.createElement("div");
-        slide.className = `carousel-item${i === 0 ? " active" : ""}`;
+        slide.className = "carousel-item" + (i === 0 ? " active" : "");
 
         if (item.type === "youtube") {
           const wrap = document.createElement("div");
           wrap.className = "ratio ratio-16x9";
 
           const iframe = document.createElement("iframe");
-          
-          iframe.dataset.src = `https://youtube.com/embed/${encodeURIComponent(item.youtubeId)}?rel=0`
+          iframe.dataset.src =
+            "https://www.youtube.com/embed/" +
+            encodeURIComponent(item.youtubeId) +
+            "?rel=0";
           iframe.title = item.title || gallery.title;
           iframe.allow =
             "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
@@ -551,12 +552,12 @@ document.querySelectorAll(".card-gallery-trigger").forEach((trigger) => {
         }
 
         if (item.caption && item.type !== "youtube") {
-       const cap = document.createElement("div");
-       cap.className =
-       "carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded px-2 py-1";
-       cap.textContent = item.caption;
-       slide.appendChild(cap);
-      }
+          const cap = document.createElement("div");
+          cap.className =
+            "carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded px-2 py-1";
+          cap.textContent = item.caption;
+          slide.appendChild(cap);
+        }
 
         return slide;
       })
@@ -564,7 +565,7 @@ document.querySelectorAll(".card-gallery-trigger").forEach((trigger) => {
 
     const carousel = bootstrap.Carousel.getOrCreateInstance(carouselEl, {
       interval: false,
-      ride: false,
+      ride: false
     });
     carousel.to(0);
     loadActiveVideo(carouselInner.querySelector(".carousel-item.active"));
