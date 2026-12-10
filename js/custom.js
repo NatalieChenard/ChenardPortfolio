@@ -454,6 +454,9 @@ function renderSlide(item, isActive) {
     </div>`;
 }
 
+const embedUrl = `https://youtube-nocookie.com{encodeURIComponent(item.youtubeId)}?rel=0`;
+
+
 const GALLERIES = {
   stagnation: {
     title: "Stagnation",
