@@ -187,12 +187,30 @@
         </div>
       </div>
 
-      <!-- Right: YouTube video -->
-      <div class="col-12 col-lg-7">
-        <h2 class="text-center text-lg-start mb-4">Animation Demo Reel</h2>
-        <div class="ratio ratio-16x9 rounded overflow-hidden shadow-sm">
-          <iframe width="560" height="315" src="https://www.youtube.com/embed/_Idz7ZVf39c?si=sE0-E9f27D9D3T6S" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-          </iframe>
+      <!-- Right: Video gallery -->
+      <div class="col-12 col-lg-7" aria-labelledby="video-gallery-heading">
+  <h2 id="video-gallery-heading" class="text-center text-lg-start mb-4">Videos</h2>
+  <div class="row g-4">
+    <div class="col-12 col-md-6">
+      <div class="card box-shadow h-100">
+        <div class="ratio ratio-16x9 bg-dark rounded-top overflow-hidden">
+          <iframe
+            src="https://www.youtube.com/embed/_Idz7ZVf39c?si=sE0-E9f27D9D3T6S"
+            title="Animation Demo Reel"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            loading="lazy"
+            allowfullscreen></iframe>
+        </div>
+        <div class="card-body">
+          <h5 class="card-title mb-1">Animation Demo Reel</h5>
+          <p class="card-text small text-body-secondary mb-0">Animated trailer</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+          <!-- Duplicate <div class="col-12 col-md-6">...</div> for more videos -->
         </div>
       </div>
     </div>
