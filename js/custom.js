@@ -533,6 +533,7 @@ document.querySelectorAll(".card-gallery-trigger").forEach((trigger) => {
           wrap.className = "ratio ratio-16x9";
 
           const iframe = document.createElement("iframe");
+          
           iframe.dataset.src = `https://youtube-nocookie.com{encodeURIComponent(item.youtubeId)}?rel=0`;
           iframe.title = item.title || gallery.title;
           iframe.allow =
@@ -550,13 +551,13 @@ document.querySelectorAll(".card-gallery-trigger").forEach((trigger) => {
           slide.appendChild(img);
         }
 
-        if (item.caption) {
-          const cap = document.createElement("div");
-          cap.className =
-            "carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded px-2 py-1";
-          cap.textContent = item.caption;
-          slide.appendChild(cap);
-        }
+        if (item.caption && item.type !== "youtube") {
+       const cap = document.createElement("div");
+       cap.className =
+       "carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded px-2 py-1";
+       cap.textContent = item.caption;
+       slide.appendChild(cap);
+      }
 
         return slide;
       })
