@@ -431,3 +431,69 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 });
+
+
+
+const GALLERIES = {
+  illustration: {
+    title: "Illustration",
+    images: [
+      { src: "./img/illustrations/nataliechenard-dysis.jpg", alt: "Dysis illustration", caption: "Dysis" },
+      { src: "./img/illustrations/sample-02.jpg", alt: "Illustration 2", caption: "Piece 2" }
+    ]
+  },
+  art3d: {
+    title: "3D Art",
+    images: [
+      { src: "./img/3dart/NatalieChenard_Harvest_01.jpg", alt: "Harvest 3D render", caption: "Harvest" },
+      { src: "./img/3dart/sample-02.jpg", alt: "3D sculpt 2", caption: "Sculpt 2" }
+    ]
+  },
+  projects: {
+    title: "Projects",
+    images: [
+      { src: "./img/projects/stagnation/Stagnation_MediaPost.jpg", alt: "Stagnation media post", caption: "Stagnation" },
+      { src: "./img/projects/stagnation/sample-02.jpg", alt: "Project screenshot 2", caption: "Shot 2" }
+    ]
+  }
+};
+
+const modalEl = document.getElementById("galleryModal");
+const modalTitle = document.getElementById("galleryModalLabel");
+const carouselEl = document.getElementById("galleryCarousel");
+const carouselInner = document.getElementById("galleryCarouselInner");
+const galleryModal = new bootstrap.Modal(modalEl);
+
+document.querySelectorAll(".card-gallery-trigger").forEach((trigger) => {
+  trigger.addEventListener("click", () => {
+    const gallery = GALLERIES[trigger.dataset.gallery];
+    if (!gallery) return;
+
+    modalTitle.textContent = gallery.title;
+    carouselInner.replaceChildren(
+      ...gallery.images.map((item, i) => {
+        const slide = document.createElement("div");
+        slide.className = `carousel-item${i === 0 ? " active" : ""}`;
+
+        const img = document.createElement("img");
+        img.src = item.src;
+        img.alt = item.alt;
+        img.className = "d-block";
+        slide.appendChild(img);
+
+        if (item.caption) {
+          const cap = document.createElement("div");
+          cap.className = "carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded px-2 py-1";
+          cap.textContent = item.caption;
+          slide.appendChild(cap);
+        }
+
+        return slide;
+      })
+    );
+
+    const carousel = bootstrap.Carousel.getOrCreateInstance(carouselEl);
+    carousel.to(0);
+    galleryModal.show();
+  });
+});

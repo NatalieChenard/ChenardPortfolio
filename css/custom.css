@@ -3,9 +3,9 @@
 /* STEP 6: Set the base font for body copy */
 :root {
 /* Base font for body copy */
-   --bs-body-font-family: "Poppins", system-ui, -apple-system, sans-serif;
+  --bs-body-font-family: "Poppins", system-ui, -apple-system, sans-serif;
   --bs-body-font-size: 1rem;
-  --bs-body-font-weight: 200;
+  --bs-body-font-weight: 400;
   --bs-body-line-height: 1.6;
  
   
@@ -19,15 +19,15 @@
 /* STEP 9: Set default text colour and background colour of the page body */
  /* Default text colour and body background colour */
   --bs-body-color: #ffffff;
-  --bs-body-bg: #381d63;
+  --bs-body-bg: #351d64;
 
 /* STEP 10: Add a few more variables for Bootstrap colour classes, then proceed to index.html for next step */
 
   /* Overriding other Bootstrap colour classes */
-  --bs-dark: #2b1850;
+  --bs-dark: #351d64;
   --bs-dark-rgb: 0, 0, 0;
-  --bs-light: #7da7df;
-  --bs-light-rgb: 250, 173, 255;
+  --bs-light: #cae1ff;
+  --bs-light-rgb: 202, 225, 255;
   --bs-info: #ffffff;
   --bs-info-rgb: 140, 140, 140;
 
@@ -486,9 +486,16 @@ p {
 
 .card-img-fill {
   width: 100%;
-  flex: 1 1 auto;
-  min-height: 180px; /* floor so short cards don't crush the image */
+  height: 100%;
   object-fit: cover;
+  display: block;
+}
+
+.card-img-link {
+  display: block;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
 }
 
 .card svg
@@ -507,18 +514,15 @@ p {
 	filter:drop-shadow(2px -9px 4px rgba(0, 69, 134, 0.4));
 }
 
-i
-{
-	position:absolute;
-	top: 18rem;
-	right: 2rem;
-	color:rgb(255, 255, 255);
-	font-size:3rem;
-	background: rgb(238,174,202);
-	background: linear-gradient(133deg, rgba(255,255,255,1) 0%, rgba(211,210,231,1) 19%, rgba(11,39,73,1) 100%);
-	padding: 1rem;
-	border-radius: 100%;
-	transition: all .6s ease-in-out;
+.card-custom {
+  --bs-card-bg: #8BE6FF;
+  --bs-card-color: #000000;
+  --bs-card-border-color: rgba(255, 255, 255, 0.12);
+}
+
+.card-custom hr {
+  border-color: currentColor;
+  opacity: 0.2;
 }
 
 .card:hover i
@@ -526,10 +530,6 @@ i
 	transform: rotate(-180deg);
 }
 
-i:hover
-{
-	box-shadow: rgba(2, 196, 255, 0.25) 0px 30px 60px -12px inset, rgba(255, 2, 204, 0.7) 0px 18px 36px -18px inset;
-}
 
 .card-container .round {
 	border: 1px solid #03BFCB;
@@ -637,3 +637,44 @@ i:hover
   aspect-ratio: 1 / 1;
   border: 9px solid #94e6ff;
 }
+
+
+
+
+
+/* Project stuff */
+
+.card-gallery-trigger {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  text-align: left;
+  border-radius: var(--bs-card-inner-border-radius) var(--bs-card-inner-border-radius) 0 0;
+}
+
+.card-gallery-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.card-gallery-trigger:hover .card-gallery-overlay,
+.card-gallery-trigger:focus-visible .card-gallery-overlay {
+  opacity: 1;
+}
+
+#galleryCarousel .carousel-item img {
+  max-height: 75vh;
+  width: 100%;
+  object-fit: contain;
+  background: #111;
+}
+
