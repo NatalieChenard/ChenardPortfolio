@@ -140,7 +140,6 @@
   </section>
 
 
-
       
  <!-- BACK TO TOP BUTTON -->
         <a href="#" id="backToTop"
@@ -204,7 +203,6 @@
             </ul>
     </footer>
 
-
 <div
   class="offcanvas offcanvas-end"
   tabindex="-1"
@@ -221,25 +219,26 @@
     ></button>
   </div>
   <div class="offcanvas-body">
-    <form id="contact-form" action="https://formspree.io/f/mjyrgagj" method="post">
-      <div class="mb-3">
-        <label for="contactName" class="form-label">Name</label>
-        <input type="text" class="form-control" id="contactName" name="name" required>
-      </div>
-      <div class="mb-3">
-        <label for="contactEmail" class="form-label">Email</label>
-        <input type="email" class="form-control" id="contactEmail" name="email" required>
-      </div>
-      <div class="mb-3">
-        <label for="contactSubject" class="form-label">Subject</label>
-        <input type="text" class="form-control" id="contactSubject" name="subject">
-      </div>
-      <div class="mb-3">
-        <label for="contactMessage" class="form-label">Message</label>
-        <textarea class="form-control" id="contactMessage" name="message" rows="5" required></textarea>
-      </div>
-      <button type="submit" class="btn btn-light w-100">Send Message</button>
-    </form>
+    <form id="contact-form" action="https://formspree.io/f/mjyrgagj" method="POST" novalidate>
+  <div class="mb-3">
+    <label for="contactName" class="form-label">Name</label>
+    <input type="text" class="form-control" id="contactName" name="name" required>
+  </div>
+  <div class="mb-3">
+    <label for="contactEmail" class="form-label">Email</label>
+    <input type="email" class="form-control" id="contactEmail" name="email" required>
+  </div>
+  <div class="mb-3">
+    <label for="contactSubject" class="form-label">Subject</label>
+    <input type="text" class="form-control" id="contactSubject" name="_subject">
+  </div>
+  <div class="mb-3">
+    <label for="contactMessage" class="form-label">Message</label>
+    <textarea class="form-control" id="contactMessage" name="message" rows="5" required></textarea>
+  </div>
+  <input type="text" name="_gotcha" class="d-none" tabindex="-1" autocomplete="off">
+  <button type="submit" class="btn btn-light w-100">Send Message</button>
+</form>
   </div>
 </div>
 
