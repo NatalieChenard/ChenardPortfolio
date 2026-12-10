@@ -1,0 +1,632 @@
+/* CUSTOM VISUAL EFFECTS */
+
+/* STEP 6: Set the base font for body copy */
+:root {
+/* Base font for body copy */
+   --bs-body-font-family: "Poppins", system-ui, -apple-system, sans-serif;
+  --bs-body-font-size: 1rem;
+  --bs-body-font-weight: 200;
+  --bs-body-line-height: 1.6;
+ 
+  
+/* STEP 8: Set primary and secondary theme colours */
+
+  --bs-primary: #ffffff;
+  --bs-primary-rgb: 98, 11, 104;
+  --bs-secondary: #69c4e9;
+  --bs-secondary-rgb: 140, 140, 140; 
+
+/* STEP 9: Set default text colour and background colour of the page body */
+ /* Default text colour and body background colour */
+  --bs-body-color: #ffffff;
+  --bs-body-bg: #381d63;
+
+/* STEP 10: Add a few more variables for Bootstrap colour classes, then proceed to index.html for next step */
+
+  /* Overriding other Bootstrap colour classes */
+  --bs-dark: #2b1850;
+  --bs-dark-rgb: 0, 0, 0;
+  --bs-light: #7da7df;
+  --bs-light-rgb: 250, 173, 255;
+  --bs-info: #ffffff;
+  --bs-info-rgb: 140, 140, 140;
+
+}
+
+.link-light {
+  color: #59ecff !important;
+  text-decoration-color: rgba(226, 232, 240, var(--bs-link-opacity, 1)) !important;
+}
+
+.link-light:hover,
+.link-light:focus {
+  color: #ffffff !important;
+  text-decoration-color: rgba(203, 213, 225, var(--bs-link-opacity, 1)) !important;
+}
+
+/* Fonts for Headings
+-------------------------------------------------- */
+
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+  font-family: "Poppins", sans-serif;
+  font-weight: 900;
+  font-style: italic;
+  font-optical-sizing: auto;
+}
+
+
+
+/* Font families */
+
+
+.vujahday-script-regular {
+  font-family: "Vujahday Script", cursive;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.poppins-thin {
+  font-family: "Poppins", sans-serif;
+  font-weight: 100;
+  font-style: normal;
+}
+
+.poppins-extralight {
+  font-family: "Poppins", sans-serif;
+  font-weight: 200;
+  font-style: normal;
+}
+
+.poppins-light {
+  font-family: "Poppins", sans-serif;
+  font-weight: 300;
+  font-style: normal;
+}
+
+.poppins-regular {
+  font-family: "Poppins", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.poppins-medium {
+  font-family: "Poppins", sans-serif;
+  font-weight: 500;
+  font-style: normal;
+}
+
+.poppins-semibold {
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-style: normal;
+}
+
+.poppins-bold {
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  font-style: normal;
+}
+
+.poppins-extrabold {
+  font-family: "Poppins", sans-serif;
+  font-weight: 800;
+  font-style: normal;
+}
+
+.poppins-black {
+  font-family: "Poppins", sans-serif;
+  font-weight: 900;
+  font-style: normal;
+}
+
+.poppins-thin-italic {
+  font-family: "Poppins", sans-serif;
+  font-weight: 100;
+  font-style: italic;
+}
+
+.poppins-extralight-italic {
+  font-family: "Poppins", sans-serif;
+  font-weight: 200;
+  font-style: italic;
+}
+
+.poppins-light-italic {
+  font-family: "Poppins", sans-serif;
+  font-weight: 300;
+  font-style: italic;
+}
+
+.poppins-regular-italic {
+  font-family: "Poppins", sans-serif;
+  font-weight: 400;
+  font-style: italic;
+}
+
+.poppins-medium-italic {
+  font-family: "Poppins", sans-serif;
+  font-weight: 500;
+  font-style: italic;
+}
+
+.poppins-semibold-italic {
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-style: italic;
+}
+
+.poppins-bold-italic {
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  font-style: italic;
+}
+
+.poppins-extrabold-italic {
+  font-family: "Poppins", sans-serif;
+  font-weight: 800;
+  font-style: italic;
+}
+
+.poppins-black-italic {
+  font-family: "Poppins", sans-serif;
+  font-weight: 900;
+  font-style: italic;
+}
+
+
+/* Back to top button */
+#backToTop {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  transform: rotate(-90deg);
+  animation: backToTopBreathe 2.8s ease-in-out infinite;
+
+  --bs-btn-color: #ffffff;
+  --bs-btn-bg: #6f42c1;
+  --bs-btn-border-color: #6f42c1;
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-hover-bg: #59359a;
+  --bs-btn-hover-border-color: #533190;
+  --bs-btn-active-color: #ffffff;
+  --bs-btn-active-bg: #533190;
+  --bs-btn-active-border-color: #4d2e86;
+  --bs-btn-focus-shadow-rgb: 111, 66, 193;
+}
+
+#backToTop:hover,
+#backToTop:focus-visible {
+  animation-play-state: paused;
+  scale: 1.08;
+}
+
+@keyframes backToTopBreathe {
+  0%,
+  100% {
+    scale: 1;
+    box-shadow: 0 0 0 0 rgba(var(--bs-btn-focus-shadow-rgb), 0.45);
+  }
+  50% {
+    scale: 1.06;
+    box-shadow: 0 0 0 0.65rem rgba(var(--bs-btn-focus-shadow-rgb), 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #backToTop {
+    animation: none;
+  }
+}
+
+.navbar .dropdown-menu,
+.navbar .dropdown-item {
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+/* Translucent dropdown panel */
+.navbar .dropdown-menu {
+  background-color: rgba(57, 44, 94, 0.274);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(6px); /* optional: improves text contrast over busy backgrounds */
+}
+
+body {
+    margin: 0;
+}
+
+@media (min-width: 992px) {
+  .navbar .dropdown:hover > .dropdown-menu {
+    display: block;
+    margin-top: 0; /* removes the hover gap so the menu stays open */
+  }
+}
+
+.hero-header {
+  min-height: 75vh;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.35)),
+    url("hero.jpg") center / cover no-repeat;
+}
+
+/* Keeps centered hero text from colliding with the overlaid navbar */
+.hero-content {
+  padding-top: 4.5rem;
+}
+
+.hero-img {
+  z-index: 0;
+  object-position: center;
+}
+
+.hero-scrim {
+  z-index: 1;
+  background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.35));
+  pointer-events: none;
+}
+
+.hero-fade-bottom {
+  -webkit-mask-image: linear-gradient(to bottom, #000 65%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 65%, transparent 100%);
+}
+
+.hero-parallax-img {
+  height: 130%;
+  transform: translate3d(0, -45%, 0);
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-parallax-img {
+    height: 100%;
+    transform: none;
+  }
+}
+
+/* Gives the expanded mobile menu a readable backdrop */
+@media (max-width: 991.98px) {
+  .navbar-collapse {
+
+    border-radius: 0.5rem;
+    background: rgba(23, 15, 42, 0.9);
+     backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  }
+}
+
+.responsive-wrapper {
+	width: 90%;
+	max-width: 1280px;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+.brand-heading {
+  color: #65e0ff;
+}
+
+/* Gallery */
+
+
+.gallery-item {
+  display: block;
+}
+
+.gallery-item img {
+  box-shadow: 0 1rem 1rem rgba(0, 0, 0, 0.15);
+  transition: box-shadow 0.2s;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.05);
+  box-shadow: 0 1rem 1rem rgba(0, 0, 0, 0.35);
+}
+
+
+.lightbox-modal .modal-content {
+  background-color: var(--lightbox);
+}
+
+.lightbox-modal .btn-close {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  font-size: 1.25rem;
+  z-index: 10;
+  filter: invert(1) grayscale(100);
+}
+
+.lightbox-modal .modal-body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  overflow: hidden;
+}
+
+.lightbox-modal .lightbox-content {
+  width: 100%;
+}
+
+.lightbox-modal .carousel-indicators {
+  margin-bottom: 0;
+}
+
+.lightbox-modal .carousel-indicators [data-bs-target] {
+  background-color: var(--carousel-text) !important;
+}
+
+.lightbox-modal .carousel-inner {
+  width: 75%;
+  margin-inline: auto;
+}
+
+.lightbox-modal .carousel-inner img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100dvh - 6rem); /* leaves room for caption/controls */
+  margin-inline: auto;
+  object-fit: contain;
+  animation: zoomin 10s linear infinite;
+}
+
+.lightbox-modal .carousel-item .carousel-caption {
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding-bottom: 2rem;
+  background-color: var(--lightbox);
+  color: var(--carousel-text) !important;
+}
+
+.lightbox-modal .carousel-control-prev,
+.lightbox-modal .carousel-control-next {
+  width: auto;
+}
+
+.lightbox-modal .carousel-control-prev {
+  left: 1.25rem;
+}
+
+.lightbox-modal .carousel-control-next {
+  right: 1.25rem;
+}
+
+@media (min-width: 1400px) {
+  .lightbox-modal .carousel-inner {
+    max-width: 60%;
+  }
+}
+
+[data-bs-theme=dark] .lightbox-modal {
+  --bs-carousel-control-icon-filter: none;
+}
+
+.btn-fullscreen-enlarge,
+.btn-fullscreen-exit {
+  position: absolute;
+  top: 1.25rem;
+  right: 3.5rem;
+  z-index: 10;
+  border: 0;
+  background: transparent;
+  opacity: 0.6;
+  font-size: 1.25rem;
+}
+
+.bi {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.035em;
+  fill: currentcolor;
+}
+
+a {
+  cursor: pointer;
+}
+
+p {
+  padding-bottom: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-item img {
+    transition: box-shadow 0.2s ease;
+  }
+  .gallery-item:hover img {
+    transform: none;
+  }
+}
+
+/*Card*/
+
+.box-shadow
+{
+	-webkit-box-shadow: 0 1px 1px rgba(98, 167, 247, 0.6);
+	box-shadow: 0 1px 1px rgba(35, 32, 39, 0.6);
+	-webkit-transition: all .2s ease-out;
+	-moz-transition: all .2s ease-out;
+	-ms-transition: all .2s ease-out;
+	-o-transition: all .2s ease-out;
+	transition: all .2s ease-out;
+}
+
+.box-shadow:hover
+{
+	-webkit-box-shadow: 0 20px 40px rgba(72,78,85,.6);
+	box-shadow: 0 20px 40px rgba(72,78,85,.6);
+	-webkit-transform: translateY(-15px);
+	-moz-transform: translateY(-15px);
+	-ms-transform: translateY(-15px);
+	-o-transform: translateY(-15px);
+	transform: translateY(-15px);
+}
+
+.card
+{
+	border-radius: 25px;
+	
+}
+
+.card img
+{
+	border-top-left-radius: 25px;
+	border-top-right-radius: 25px;
+}
+
+.card svg
+{
+	position:absolute;
+	top:19rem;
+  -webkit-transition: all .2s ease-out;
+	-moz-transition: all .2s ease-out;
+	-ms-transition: all .2s ease-out;
+	-o-transition: all .2s ease-out;
+	transition: all .2s ease-out;
+	filter:drop-shadow(2px -9px 4px rgba(0, 69, 134, 0.2));
+}
+.card:hover svg
+{
+	filter:drop-shadow(2px -9px 4px rgba(0, 69, 134, 0.4));
+}
+
+i
+{
+	position:absolute;
+	top: 18rem;
+	right: 2rem;
+	color:rgb(255, 255, 255);
+	font-size:3rem;
+	background: rgb(238,174,202);
+	background: linear-gradient(133deg, rgba(255,255,255,1) 0%, rgba(211,210,231,1) 19%, rgba(11,39,73,1) 100%);
+	padding: 1rem;
+	border-radius: 100%;
+	transition: all .6s ease-in-out;
+}
+
+.card:hover i
+{
+	transform: rotate(-180deg);
+}
+
+i:hover
+{
+	box-shadow: rgba(2, 196, 255, 0.25) 0px 30px 60px -12px inset, rgba(255, 2, 204, 0.7) 0px 18px 36px -18px inset;
+}
+
+.card-container .round {
+	border: 1px solid #03BFCB;
+	border-radius: 50%;
+	padding: 7px;
+}
+  
+.skills {
+
+	text-align: left;
+	padding: 15px;
+	margin-top: 30px;
+}
+
+.skills ul {
+	list-style-type: none;
+	margin: 0;
+	padding: 0;
+}
+
+.skills ul li {
+	border: 1px solid #8ebdd3;
+	border-radius: 2px;
+	display: inline-block;
+	font-size: 12px;
+	margin: 0 7px 7px 0;
+	padding: 7px;
+}
+
+/* Accordian */
+:root {
+    --primary-color: #2f2455;
+    --secondary-color: #bcecff;
+    --body-color: #67ceee;
+}
+.working-process .accordion-item {
+    border: 1px solid var(--secondary-color);
+    border-bottom: 3px solid var(--secondary-color);
+    border-radius: 30px;
+    overflow: hidden;
+    /* padding: 20px; */
+    background-color: var(--body-color);
+}
+
+.working-process .accordion-item .accordion-button {
+    background-color: var(--body-color);
+    padding: 20px 40px;
+    border-bottom: 1px solid var(--secondary-color);
+}
+
+.working-process .accordion-item .accordion-collapse.collapse.show, .working-process .accordion-item .accordion-collapse.collapse.show {
+    background-color: var(--primary-color);
+    transition: all 0.2s ease-in-out;
+}
+
+.working-process .accordion-item .accordion-button:not(.collapsed) {
+    color: var(--secondary-color);
+    transition: all 0.2s ease-in-out;
+    background-color: var(--primary-color) !important;
+    box-shadow: none;
+}
+
+.working-process .accordion-item .accordion-button:focus {
+    box-shadow: none;
+}
+
+.working-process .accordion-item .accordion-collapse .accordion-body {
+    padding: 20px 40px;
+}
+
+.working-process .accordion-item .accordian-numbers {
+    font-size: 44px;
+    padding-right: 20px;
+}
+
+.accordion-button::after {
+    background-image: none;
+    font-family: "Font Awesome 6 Free";
+    content: "\f068";
+    height: 35px;
+    width: 35px;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    border: 1px solid var(--secondary-color);
+    background-color: var(--body-color);
+    color: var(--secondary-color);
+}
+
+.accordion-button:not(.collapsed)::after {
+    background-image: none;
+    content: "\f067"; 
+}
+
+.working-process .accordion-item .collapsing {
+    transition: all 0.3s ease-in-out;
+  }
+
+
+  /* Profile Pic*/
+  .profile-avatar {
+  width: clamp(180px, 28vw, 350px);
+  aspect-ratio: 1 / 1;
+  border: 9px solid #94e6ff;
+}

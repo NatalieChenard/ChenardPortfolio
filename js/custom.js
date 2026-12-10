@@ -1,0 +1,433 @@
+// CUSTOM INTERACTIVE FEATURES
+
+// Back to top button
+
+// Grab the HTML element that will be used for the button
+const backToTopBtn = document.getElementById('backToTop');
+// Tell the browser that when the screen is scrolled, do something
+window.addEventListener('scroll', () => {
+	// If the user has scrolled down at least 600px, show the button
+	if (window.scrollY > 600) {
+		// Show button by swapping d-none for d-flex
+		backToTopBtn.classList.remove('d-none');
+		backToTopBtn.classList.add('d-flex');
+	} else {
+		// Hide button when near the top
+		backToTopBtn.classList.remove('d-flex');
+		backToTopBtn.classList.add('d-none');
+	}
+});
+
+const html = document.querySelector('html');
+html.setAttribute('data-bs-theme', 'dark');
+
+document.addEventListener('DOMContentLoaded', () => {
+  // --- Create LightBox
+  const galleryGrid = document.querySelector(".gallery-grid");
+  const links = galleryGrid.querySelectorAll("a");
+  const imgs = galleryGrid.querySelectorAll("img");
+  const lightboxModal = document.getElementById("lightbox-modal");
+  const bsModal = new bootstrap.Modal(lightboxModal);
+  const modalBody = lightboxModal.querySelector(".lightbox-content");
+
+  function createCaption (caption) {
+    return `<div class="carousel-caption d-none d-md-block">
+        <h4 class="m-0">${caption}</h4>
+      </div>`;
+  }
+
+  function createIndicators (img) {
+    let markup = "", i, len;
+
+    const countSlides = links.length;
+    const parentCol = img.closest('.col');
+    const curIndex = [...parentCol.parentElement.children].indexOf(parentCol);
+
+    for (i = 0, len = countSlides; i < len; i++) {
+      markup += `
+        <button type="button" data-bs-target="#lightboxCarousel"
+          data-bs-slide-to="${i}"
+          ${i === curIndex ? 'class="active" aria-current="true"' : ''}
+          aria-label="Slide ${i + 1}">
+        </button>`;
+    }
+
+    return markup;
+  }
+
+  function createSlides (img) {
+    let markup = "";
+    const currentImgSrc = img.closest('.gallery-item').getAttribute("href");
+
+    for (const img of imgs) {
+      const imgSrc = img.closest('.gallery-item').getAttribute("href");
+      const imgAlt = img.getAttribute("alt");
+
+      markup += `
+        <div class="carousel-item${currentImgSrc === imgSrc ? " active" : ""}">
+          <img class="d-block img-fluid w-100" src=${imgSrc} alt="${imgAlt}">
+          ${imgAlt ? createCaption(imgAlt) : ""}
+        </div>`;
+    }
+
+    return markup;
+  }
+
+  function createCarousel (img) {
+    const markup = `
+      <!-- Lightbox Carousel -->
+      <div id="lightboxCarousel" class="carousel slide carousel-fade" data-bs-ride="true">
+        <!-- Indicators/dots -->
+        <div class="carousel-indicators">
+          ${createIndicators(img)}
+        </div>
+        <!-- Wrapper for Slides -->
+        <div class="carousel-inner justify-content-center mx-auto">
+          ${createSlides(img)}
+        </div>
+        <!-- Controls/icons -->
+        <button class="carousel-control-prev" type="button" data-bs-target="#lightboxCarousel" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#lightboxCarousel" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Next</span>
+        </button>
+      </div>
+      `;
+
+    modalBody.innerHTML = markup;
+  }
+
+  for (const link of links) {
+    link.addEventListener("click", function (e) {
+      e.preventDefault();
+      const currentImg = link.querySelector("img");
+      const lightboxCarousel = document.getElementById("lightboxCarousel");
+
+      if (lightboxCarousel) {
+        const parentCol = link.closest('.col');
+        const index = [...parentCol.parentElement.children].indexOf(parentCol);
+
+        const bsCarousel = new bootstrap.Carousel(lightboxCarousel);
+        bsCarousel.to(index);
+      } else {
+        createCarousel(currentImg);
+      }
+
+      bsModal.show();
+    });
+  }
+
+  // --- Support Fullscreen
+  const fsEnlarge = document.querySelector(".btn-fullscreen-enlarge");
+  const fsExit = document.querySelector(".btn-fullscreen-exit");
+
+  function enterFS () {
+    lightboxModal.requestFullscreen().then({}).catch(err => {
+      alert(`Error attempting to enable full-screen mode: ${err.message} (${err.name})`);
+    });
+    fsEnlarge.classList.toggle("d-none");
+    fsExit.classList.toggle("d-none");
+  }
+
+  function exitFS () {
+    document.exitFullscreen();
+    fsExit.classList.toggle("d-none");
+    fsEnlarge.classList.toggle("d-none");
+  }
+
+  fsEnlarge.addEventListener("click", (e) => {
+    e.preventDefault();
+    enterFS();
+  });
+
+  fsExit.addEventListener("click", (e) => {
+    e.preventDefault();
+    exitFS();
+  });
+})
+
+
+document.addEventListener("DOMContentLoaded", function () {
+  // Configuration - dynamic based on screen size
+  let itemsPerSlide = window.innerWidth < 720 ? 1 : 3; // Responsive items per slide
+  const totalItems = 9; // Total real items (without clones)
+  let slideBy = window.innerWidth < 720 ? 1 : 1; // How many items to advance/retreat per click
+
+  // DOM elements
+  const carousel = document.getElementById("multiCarousel");
+  const carouselInner = document.getElementById("carouselInner");
+  const prevBtn = document.getElementById("prevBtn");
+  const nextBtn = document.getElementById("nextBtn");
+
+  // Function to update configuration based on screen size
+  function updateConfig() {
+    const isMobile = window.innerWidth < 720;
+    itemsPerSlide = isMobile ? 1 : 3;
+    slideBy = isMobile ? 1 : 1;
+  }
+
+  // Dynamically add clone elements
+  function initializeClones() {
+    const originalItems = Array.from(
+      document.querySelectorAll(".multi-carousel-item:not(.clone)")
+    );
+
+    // Clear existing clones
+    document.querySelectorAll(".clone").forEach((clone) => clone.remove());
+
+    // Prepend clones of last items
+    const lastClones = originalItems
+      .slice(-itemsPerSlide)
+      .map((item) => {
+        const clone = item.cloneNode(true);
+        clone.classList.add("clone");
+        return clone;
+      })
+      .reverse();
+    lastClones.forEach((clone) => carouselInner.prepend(clone));
+
+    // Append clones of first items
+    const firstClones = originalItems.slice(0, itemsPerSlide).map((item) => {
+      const clone = item.cloneNode(true);
+      clone.classList.add("clone");
+      return clone;
+    });
+    firstClones.forEach((clone) => carouselInner.append(clone));
+  }
+
+  // Calculate and set the height for carousel items (without heading dependency)
+  function setCarouselHeight() {
+    // Calculate available height without depending on heading element
+    const windowHeight = window.innerHeight;
+    const carouselContainer = carousel.closest(".container-fluid");
+
+    // Get the carousel container's offset from top
+    const containerRect = carouselContainer
+      ? carouselContainer.getBoundingClientRect()
+      : { top: 0 };
+    const availableHeight = windowHeight - containerRect.top - 100; // 100px for padding/margins
+
+    // Set a minimum height to ensure carousel is always visible
+    const carouselHeight = Math.max(availableHeight, 300);
+
+    document.documentElement.style.setProperty(
+      "--carousel-height",
+      `${carouselHeight}px`
+    );
+  }
+
+  // Initial setup
+  updateConfig();
+  initializeClones();
+  setCarouselHeight();
+
+  // Start with the first real set of images
+  let currentIndex = 0; // Index of current visible center image (0 to totalItems-1)
+  let position = itemsPerSlide; // Real position considering clones
+  let isAnimating = false;
+
+  // Update carousel position
+  function updateCarouselPosition(animate = true) {
+    if (animate) {
+      carouselInner.style.transition = "transform 0.5s ease";
+    } else {
+      carouselInner.style.transition = "none";
+    }
+
+    const translateX = (position * -100) / itemsPerSlide;
+    carouselInner.style.transform = `translateX(${translateX}%)`;
+  }
+
+  // Initialize position
+  updateCarouselPosition(false);
+
+  // Handle transition end
+  carouselInner.addEventListener("transitionend", function () {
+    isAnimating = false;
+
+    // Handle infinite loop logic
+    if (position >= totalItems + itemsPerSlide) {
+      position = itemsPerSlide + (position - (totalItems + itemsPerSlide));
+      updateCarouselPosition(false);
+    } else if (position < itemsPerSlide) {
+      position = totalItems + position;
+      updateCarouselPosition(false);
+    }
+
+    currentIndex = (position - itemsPerSlide) % totalItems;
+  });
+
+  // Navigation functions
+  function next() {
+    if (isAnimating) return;
+    isAnimating = true;
+    position += slideBy;
+    updateCarouselPosition();
+  }
+
+  function prev() {
+    if (isAnimating) return;
+    isAnimating = true;
+    position -= slideBy;
+    updateCarouselPosition();
+  }
+
+  // Event listeners for buttons
+  nextBtn.addEventListener("click", next);
+  prevBtn.addEventListener("click", prev);
+
+  // Mouse drag functionality
+  let isDragging = false;
+  let startX = 0;
+  let startPosition = 0;
+
+  // Prevent image drag
+  const carouselImages = document.querySelectorAll("#carouselInner img");
+  carouselImages.forEach((img) => {
+    img.addEventListener("dragstart", (e) => {
+      e.preventDefault();
+    });
+    img.style.pointerEvents = "none";
+  });
+
+  carousel.addEventListener("mousedown", startDrag);
+  carousel.addEventListener("touchstart", startDrag, { passive: true });
+
+  carousel.addEventListener("mousemove", drag);
+  carousel.addEventListener("touchmove", drag, { passive: true });
+
+  carousel.addEventListener("mouseup", endDrag);
+  carousel.addEventListener("touchend", endDrag);
+  carousel.addEventListener("mouseleave", endDrag);
+
+  function startDrag(e) {
+    if (e.target.tagName === "IMG") {
+      e.preventDefault();
+    }
+
+    if (isAnimating) return;
+
+    isDragging = true;
+    startX = e.type.includes("mouse") ? e.clientX : e.touches[0].clientX;
+    startPosition = position;
+    carousel.classList.add("dragging");
+    carouselInner.style.transition = "none";
+    document.body.style.cursor = "grabbing";
+    document.body.style.userSelect = "none";
+    registerUserActivity();
+  }
+
+  function drag(e) {
+    if (!isDragging) return;
+
+    const x = e.type.includes("mouse") ? e.clientX : e.touches[0].clientX;
+    const walk = ((x - startX) / carousel.offsetWidth) * itemsPerSlide;
+    const newPosition = startPosition - walk;
+    const translateX = (newPosition * -100) / itemsPerSlide;
+    carouselInner.style.transform = `translateX(${translateX}%)`;
+  }
+
+  function endDrag(e) {
+    if (!isDragging) return;
+
+    isDragging = false;
+    carousel.classList.remove("dragging");
+    document.body.style.cursor = "";
+    document.body.style.userSelect = "";
+    carouselInner.style.transition = "transform 0.5s ease";
+
+    const x = e.type?.includes("mouse")
+      ? e.clientX
+      : e.changedTouches
+      ? e.changedTouches[0].clientX
+      : startX;
+    const walk = ((x - startX) / carousel.offsetWidth) * itemsPerSlide;
+
+    if (walk > 0.2) {
+      prev();
+    } else if (walk < -0.2) {
+      next();
+    } else {
+      updateCarouselPosition();
+    }
+
+    registerUserActivity();
+  }
+
+  // Keyboard navigation
+  document.addEventListener("keydown", function (e) {
+    if (
+      carousel.offsetParent === null ||
+      document.activeElement.tagName === "INPUT" ||
+      document.activeElement.tagName === "TEXTAREA" ||
+      document.activeElement.isContentEditable
+    ) {
+      return;
+    }
+
+    switch (e.key) {
+      case "ArrowLeft":
+        e.preventDefault();
+        prev();
+        registerUserActivity();
+        break;
+      case "ArrowRight":
+        e.preventDefault();
+        next();
+        registerUserActivity();
+        break;
+    }
+  });
+
+  // Auto-advance system
+  let autoAdvanceInterval;
+  let userActivityTimeout;
+
+  function startAutoAdvance() {
+    clearInterval(autoAdvanceInterval);
+    autoAdvanceInterval = setInterval(next, 5000);
+  }
+
+  function resetAutoAdvanceTimer() {
+    clearTimeout(userActivityTimeout);
+    clearInterval(autoAdvanceInterval);
+    userActivityTimeout = setTimeout(startAutoAdvance, 10000);
+  }
+
+  function registerUserActivity() {
+    resetAutoAdvanceTimer();
+  }
+
+  startAutoAdvance();
+
+  carousel.addEventListener("mouseenter", () => {
+    clearInterval(autoAdvanceInterval);
+  });
+
+  carousel.addEventListener("mouseleave", () => {
+    resetAutoAdvanceTimer();
+  });
+
+  carousel.addEventListener("click", registerUserActivity);
+  carousel.addEventListener("wheel", registerUserActivity);
+
+  // Handle window resize
+  window.addEventListener("resize", function () {
+    const wasMobile = itemsPerSlide === 1;
+    updateConfig();
+    setCarouselHeight();
+
+    // Only reinitialize if mobile state changed
+    if (
+      (wasMobile && itemsPerSlide > 1) ||
+      (!wasMobile && itemsPerSlide === 1)
+    ) {
+      initializeClones();
+      position = itemsPerSlide; // Reset position
+      updateCarouselPosition(false);
+    }
+  });
+});
