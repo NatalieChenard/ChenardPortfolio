@@ -484,6 +484,13 @@ p {
 	border-top-right-radius: 25px;
 }
 
+.card-img-fill {
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 180px; /* floor so short cards don't crush the image */
+  object-fit: cover;
+}
+
 .card svg
 {
 	position:absolute;
