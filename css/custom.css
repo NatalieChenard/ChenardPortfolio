@@ -25,7 +25,7 @@
 
   /* Overriding other Bootstrap colour classes */
   --bs-dark: #351d64;
-  --bs-dark-rgb: 0, 0, 0;
+  --bs-dark-rgb: 35, 29, 100;
   --bs-light: #cae1ff;
   --bs-light-rgb: 202, 225, 255;
   --bs-info: #ffffff;
@@ -678,3 +678,30 @@ p {
   background: #111;
 }
 
+/* Full-screen blur behind the gallery modal */
+.modal-backdrop.show {
+  opacity: 1;
+  background-color: rgba(10, 12, 18, 0.55);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.modal-backdrop.show {
+  opacity: 1;
+  background-color: rgba(10, 12, 18, 0.55);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+/* Transparent box around the image */
+#galleryModal .modal-content {
+  background-color: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border: 0;
+  box-shadow: none;
+}
+
+#galleryModal .modal-header {
+  border-bottom: 0;
+}

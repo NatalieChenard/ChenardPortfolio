@@ -432,58 +432,125 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 });
 
+function renderSlide(item, isActive) {
+  const activeClass = isActive ? "active" : "";
 
+  if (item.type === "youtube") {
+    return `
+      <div class="carousel-item ${activeClass}">
+        <div class="ratio ratio-16x9">
+          <iframe
+            data-src="https://youtube-nocookie.com{item.youtubeId}?rel=0"
+            title="${item.title || "YouTube video"}"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen></iframe>
+        </div>
+      </div>`;
+  }
+
+  return `
+    <div class="carousel-item ${activeClass}">
+      <img src="${item.src}" class="d-block w-100" alt="${item.caption || ""}">
+    </div>`;
+}
 
 const GALLERIES = {
-  illustration: {
-    title: "Illustration",
-    images: [
-      { src: "./img/illustrations/nataliechenard-dysis.jpg", alt: "Dysis illustration", caption: "Dysis" },
-      { src: "./img/illustrations/sample-02.jpg", alt: "Illustration 2", caption: "Piece 2" }
+  stagnation: {
+    title: "Stagnation",
+    items: [
+      { type: "image", src: "./img/projects/stagnation/Stagnation_MediaPost.jpg" },
+      { type: "image", src: "./img/projects/stagnation/level_01.png"},
+      { type: "image", src: "./img/projects/stagnation/level2.png"},
+      { type: "image", src: "./img/projects/stagnation/level3.png"},
+      { type: "image", src: "./img/projects/stagnation/bosslevel.png"},
+      { type: "image", src: "./img/projects/stagnation/spritesheets.png"},
+      { type: "image", src: "./img/projects/stagnation/tilesets.png"},
+      { type: "youtube", youtubeId: "FHzIM2Do2sk", title: "Trailer", caption: "Trailer" }
+
     ]
   },
-  art3d: {
-    title: "3D Art",
-    images: [
-      { src: "./img/3dart/NatalieChenard_Harvest_01.jpg", alt: "Harvest 3D render", caption: "Harvest" },
-      { src: "./img/3dart/sample-02.jpg", alt: "3D sculpt 2", caption: "Sculpt 2" }
+  bygonebugs: {
+    title: "Bygone Bugs",
+    items: [
+      { type: "image", src: "./img/3dart/NatalieChenard_Harvest_01.jpg", alt: "Harvest 3D render", caption: "Harvest" },
+      { type: "image", src: "./img/3dart/sample-02.jpg", alt: "3D sculpt 2", caption: "Sculpt 2" },
+      { type: "youtube", youtubeId: "dQw4w9WgXcQ", title: "Turntable reel", caption: "Turntable" }
     ]
   },
-  projects: {
-    title: "Projects",
-    images: [
-      { src: "./img/projects/stagnation/Stagnation_MediaPost.jpg", alt: "Stagnation media post", caption: "Stagnation" },
-      { src: "./img/projects/stagnation/sample-02.jpg", alt: "Project screenshot 2", caption: "Shot 2" }
+  strandedonlingas: {
+    title: "Strandad On Lingas",
+    items: [
+      { type: "image", src: "./img/projects/stagnation/Stagnation_MediaPost.jpg", alt: "Stagnation media post", caption: "Stagnation" },
+      { type: "image", src: "./img/projects/stagnation/sample-02.jpg", alt: "Project screenshot 2", caption: "Shot 2" }
     ]
-  }
+  },
+  spoopfest: {
+    title: "Spoopfest 2019",
+    items: [
+      { type: "image", src: "./img/projects/stagnation/Stagnation_MediaPost.jpg", alt: "Stagnation media post", caption: "Stagnation" },
+      { type: "image", src: "./img/projects/stagnation/sample-02.jpg", alt: "Project screenshot 2", caption: "Shot 2" }
+    ]
+  },
 };
+
+
 
 const modalEl = document.getElementById("galleryModal");
 const modalTitle = document.getElementById("galleryModalLabel");
 const carouselEl = document.getElementById("galleryCarousel");
 const carouselInner = document.getElementById("galleryCarouselInner");
-const galleryModal = new bootstrap.Modal(modalEl);
+const galleryModal = bootstrap.Modal.getOrCreateInstance(modalEl);
+
+function stopVideos() {
+  carouselInner.querySelectorAll("iframe").forEach((iframe) => {
+    iframe.removeAttribute("src");
+  });
+}
+
+function loadActiveVideo(slideEl) {
+  const iframe = slideEl?.querySelector("iframe[data-src]");
+  if (iframe && !iframe.getAttribute("src")) {
+    iframe.src = iframe.dataset.src;
+  }
+}
 
 document.querySelectorAll(".card-gallery-trigger").forEach((trigger) => {
   trigger.addEventListener("click", () => {
     const gallery = GALLERIES[trigger.dataset.gallery];
-    if (!gallery) return;
+    if (!gallery || !Array.isArray(gallery.items)) return;
 
     modalTitle.textContent = gallery.title;
     carouselInner.replaceChildren(
-      ...gallery.images.map((item, i) => {
+      ...gallery.items.map((item, i) => {
         const slide = document.createElement("div");
         slide.className = `carousel-item${i === 0 ? " active" : ""}`;
 
-        const img = document.createElement("img");
-        img.src = item.src;
-        img.alt = item.alt;
-        img.className = "d-block";
-        slide.appendChild(img);
+        if (item.type === "youtube") {
+          const wrap = document.createElement("div");
+          wrap.className = "ratio ratio-16x9";
+
+          const iframe = document.createElement("iframe");
+          iframe.dataset.src = `https://youtube-nocookie.com{encodeURIComponent(item.youtubeId)}?rel=0`;
+          iframe.title = item.title || gallery.title;
+          iframe.allow =
+            "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+          iframe.referrerPolicy = "strict-origin-when-cross-origin";
+          iframe.allowFullscreen = true;
+
+          wrap.appendChild(iframe);
+          slide.appendChild(wrap);
+        } else {
+          const img = document.createElement("img");
+          img.src = item.src;
+          img.alt = item.alt || "";
+          img.className = "d-block mx-auto img-fluid";
+          slide.appendChild(img);
+        }
 
         if (item.caption) {
           const cap = document.createElement("div");
-          cap.className = "carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded px-2 py-1";
+          cap.className =
+            "carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded px-2 py-1";
           cap.textContent = item.caption;
           slide.appendChild(cap);
         }
@@ -492,8 +559,24 @@ document.querySelectorAll(".card-gallery-trigger").forEach((trigger) => {
       })
     );
 
-    const carousel = bootstrap.Carousel.getOrCreateInstance(carouselEl);
+    const carousel = bootstrap.Carousel.getOrCreateInstance(carouselEl, {
+      interval: false,
+      ride: false,
+    });
     carousel.to(0);
+    loadActiveVideo(carouselInner.querySelector(".carousel-item.active"));
     galleryModal.show();
   });
+});
+
+carouselEl.addEventListener("slide.bs.carousel", () => {
+  stopVideos();
+});
+
+carouselEl.addEventListener("slid.bs.carousel", (event) => {
+  loadActiveVideo(event.relatedTarget);
+});
+
+modalEl.addEventListener("hidden.bs.modal", () => {
+  stopVideos();
 });
