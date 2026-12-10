@@ -149,6 +149,27 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 })
 
+const lightboxModal = document.getElementById("lightbox-modal");
+const enlargeBtn = lightboxModal?.querySelector(".btn-fullscreen-enlarge");
+const exitBtn = lightboxModal?.querySelector(".btn-fullscreen-exit");
+
+function syncFullscreenButtons() {
+  const isFullscreen = Boolean(document.fullscreenElement);
+  enlargeBtn?.classList.toggle("d-none", isFullscreen);
+  exitBtn?.classList.toggle("d-none", !isFullscreen);
+}
+
+lightboxModal?.addEventListener("hide.bs.modal", () => {
+  if (document.fullscreenElement) {
+    document.exitFullscreen().catch(() => {});
+  }
+});
+
+lightboxModal?.addEventListener("hidden.bs.modal", () => {
+  syncFullscreenButtons();
+});
+
+document.addEventListener("fullscreenchange", syncFullscreenButtons);
 
 document.addEventListener("DOMContentLoaded", function () {
   // Configuration - dynamic based on screen size
@@ -465,8 +486,8 @@ const GALLERIES = {
       { type: "image", src: "./img/projects/stagnation/level2.png", caption: "Level 2" },
       { type: "image", src: "./img/projects/stagnation/level3.png", caption: "Level 3" },
       { type: "image", src: "./img/projects/stagnation/bosslevel.png", caption: "Boss Fight" },
-      { type: "image", src: "./img/projects/stagnation/spritesheets.png" },
-      { type: "image", src: "./img/projects/stagnation/tilesets.png" },
+      { type: "image", src: "./img/projects/stagnation/spritesheets.png", caption: "Spritesheets"  },
+      { type: "image", src: "./img/projects/stagnation/tilesets.png", caption: "Tileset" },
       { type: "youtube", youtubeId: "FHzIM2Do2sk", title: "Trailer", caption: "Trailer" }
     ]
   },
@@ -485,10 +506,10 @@ const GALLERIES = {
   strandedonlingas: {
     title: "Stranded On Lingas",
     items: [
-      { type: "image", src: "./img/projects/lingas/scene1.png"},
-      { type: "image", src: "./img/projects/lingas/scene2.png"},
-      { type: "image", src: "./img/projects/lingas/scene3.png"},
-      { type: "image", src: "./img/projects/lingas/tilesets.png"}
+      { type: "image", src: "./img/projects/lingas/scene1.png", caption: "Main Map" },
+      { type: "image", src: "./img/projects/lingas/scene2.png", caption: "Outside House" },
+      { type: "image", src: "./img/projects/lingas/scene3.png", caption: "Inside House" },
+      { type: "image", src: "./img/projects/lingas/tilesets.png", caption: "Tilesets and Sprites" }
     ]
   },
   spoopfest: {
