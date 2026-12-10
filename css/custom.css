@@ -311,6 +311,7 @@ body {
   color: #65e0ff;
 }
 
+
 /* Gallery */
 
 
@@ -510,6 +511,8 @@ p {
 	padding: 7px;
 }
   
+/* Skill boxes */
+
 .skills {
 
 	text-align: left;
@@ -532,76 +535,6 @@ p {
 	padding: 7px;
 }
 
-/* Accordian */
-:root {
-    --primary-color: #2f2455;
-    --secondary-color: #bcecff;
-    --body-color: #67ceee;
-}
-.working-process .accordion-item {
-    border: 1px solid var(--secondary-color);
-    border-bottom: 3px solid var(--secondary-color);
-    border-radius: 30px;
-    overflow: hidden;
-    /* padding: 20px; */
-    background-color: var(--body-color);
-}
-
-.working-process .accordion-item .accordion-button {
-    background-color: var(--body-color);
-    padding: 20px 40px;
-    border-bottom: 1px solid var(--secondary-color);
-}
-
-.working-process .accordion-item .accordion-collapse.collapse.show, .working-process .accordion-item .accordion-collapse.collapse.show {
-    background-color: var(--primary-color);
-    transition: all 0.2s ease-in-out;
-}
-
-.working-process .accordion-item .accordion-button:not(.collapsed) {
-    color: var(--secondary-color);
-    transition: all 0.2s ease-in-out;
-    background-color: var(--primary-color) !important;
-    box-shadow: none;
-}
-
-.working-process .accordion-item .accordion-button:focus {
-    box-shadow: none;
-}
-
-.working-process .accordion-item .accordion-collapse .accordion-body {
-    padding: 20px 40px;
-}
-
-.working-process .accordion-item .accordian-numbers {
-    font-size: 44px;
-    padding-right: 20px;
-}
-
-.accordion-button::after {
-    background-image: none;
-    font-family: "Font Awesome 6 Free";
-    content: "\f068";
-    height: 35px;
-    width: 35px;
-    font-weight: bold;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border-radius: 50%;
-    border: 1px solid var(--secondary-color);
-    background-color: var(--body-color);
-    color: var(--secondary-color);
-}
-
-.accordion-button:not(.collapsed)::after {
-    background-image: none;
-    content: "\f067"; 
-}
-
-.working-process .accordion-item .collapsing {
-    transition: all 0.3s ease-in-out;
-  }
 
 
   /* Profile Pic*/
@@ -677,4 +610,63 @@ p {
 
 #galleryModal .modal-header {
   border-bottom: 0;
+}
+.carousel-caption {
+  --bs-carousel-caption-color: #f8f9fa;
+  color: var(--bs-carousel-caption-color);
+  background: rgba(18, 20, 24, 0.55);
+  backdrop-filter: blur(6px);
+  border-radius: 12px;
+  padding: 0.5rem 0.9rem;
+}
+
+.card-custom .card-text,
+.card-custom .text-body-secondary,
+.card-custom .text-muted {
+  color: rgba(0, 0, 0, 0.75) !important;
+}
+
+[data-bs-theme="dark"] #galleryCarousel .carousel-caption,
+#galleryCarousel .carousel-caption {
+  --bs-carousel-caption-color: #f8f9fa;
+  color: #f8f9fa;
+  background: rgba(35, 29, 100, 0.55);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  border-radius: 12px;
+  padding: 0.5rem 0.9rem;
+}
+
+#contactOffcanvas {
+  --bs-offcanvas-color: var(--bs-body-color);
+  --bs-offcanvas-bg: var(--bs-body-bg);
+  font-family: var(--bs-body-font-family);
+  font-size: var(--bs-body-font-size);
+  font-weight: var(--bs-body-font-weight);
+  line-height: var(--bs-body-line-height);
+}
+
+#contactOffcanvasLabel {
+  font-family: inherit;
+  font-weight: inherit;
+  font-style: normal;
+}
+
+#contactOffcanvas input,
+#contactOffcanvas textarea,
+#contactOffcanvas button {
+  font: inherit;
+}
+
+#contactOffcanvas button[type="submit"] {
+  --bs-btn-color: #351d64;
+  --bs-btn-bg: #69c4e9;
+  --bs-btn-border-color: #69c4e9;
+  --bs-btn-hover-color: #351d64;
+  --bs-btn-hover-bg: #8be6ff;
+  --bs-btn-hover-border-color: #8be6ff;
+  --bs-btn-active-color: #351d64;
+  --bs-btn-active-bg: #59ecff;
+  --bs-btn-active-border-color: #59ecff;
+  --bs-btn-focus-shadow-rgb: 105, 196, 233;
 }

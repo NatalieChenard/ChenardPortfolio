@@ -456,17 +456,15 @@ function renderSlide(item, isActive) {
 
 //For project gallery
 
-// For project gallery
-
 const GALLERIES = {
   stagnation: {
     title: "Stagnation",
     items: [
-      { type: "image", src: "./img/projects/stagnation/Stagnation_MediaPost.jpg" },
-      { type: "image", src: "./img/projects/stagnation/level_01.png" },
-      { type: "image", src: "./img/projects/stagnation/level2.png" },
-      { type: "image", src: "./img/projects/stagnation/level3.png" },
-      { type: "image", src: "./img/projects/stagnation/bosslevel.png" },
+      { type: "image", src: "./img/projects/stagnation/Stagnation_MediaPost.jpg", caption: "Media Post & Background Art"  },
+      { type: "image", src: "./img/projects/stagnation/level_01.png", caption: "Level 1"  },
+      { type: "image", src: "./img/projects/stagnation/level2.png", caption: "Level 2" },
+      { type: "image", src: "./img/projects/stagnation/level3.png", caption: "Level 3" },
+      { type: "image", src: "./img/projects/stagnation/bosslevel.png", caption: "Boss Fight" },
       { type: "image", src: "./img/projects/stagnation/spritesheets.png" },
       { type: "image", src: "./img/projects/stagnation/tilesets.png" },
       { type: "youtube", youtubeId: "FHzIM2Do2sk", title: "Trailer", caption: "Trailer" }
@@ -475,23 +473,33 @@ const GALLERIES = {
   bygonebugs: {
     title: "Bygone Bugs",
     items: [
-      { type: "image", src: "./img/3dart/NatalieChenard_Harvest_01.jpg", alt: "Harvest 3D render", caption: "Harvest" },
-      { type: "image", src: "./img/3dart/sample-02.jpg", alt: "3D sculpt 2", caption: "Sculpt 2" },
-      { type: "youtube", youtubeId: "dQw4w9WgXcQ", title: "Turntable reel", caption: "Turntable" }
+      { type: "image", src: "./img/projects/bygonebugs/scene1.png", caption: "Animation" },
+      { type: "image", src: "./img/projects/bygonebugs/scene2.png", caption: "Animation" },
+      { type: "image", src: "./img/projects/bygonebugs/scene3.png", caption: "Animation & VFX" },
+      { type: "image", src: "./img/projects/bygonebugs/BygoneBugs.jpg", caption: "Cleanup & VFX" },
+      { type: "image", src: "./img/projects/bygonebugs/scene4.png", caption: "VFX" },
+      { type: "image", src: "./img/projects/bygonebugs/paintedlayout.jpg", caption: "Layout Painting" },
+      { type: "youtube", youtubeId: "afAHVH5-ZYc", title: "Bygone Bug Samples", caption: "Bygone Bug Work" }
     ]
   },
   strandedonlingas: {
     title: "Stranded On Lingas",
     items: [
-      { type: "image", src: "./img/projects/stagnation/Stagnation_MediaPost.jpg", alt: "Stagnation media post", caption: "Stagnation" },
-      { type: "image", src: "./img/projects/stagnation/sample-02.jpg", alt: "Project screenshot 2", caption: "Shot 2" }
+      { type: "image", src: "./img/projects/lingas/scene1.png"},
+      { type: "image", src: "./img/projects/lingas/scene2.png"},
+      { type: "image", src: "./img/projects/lingas/scene3.png"},
+      { type: "image", src: "./img/projects/lingas/tilesets.png"}
     ]
   },
   spoopfest: {
     title: "Spoopfest 2019",
     items: [
-      { type: "image", src: "./img/projects/stagnation/Stagnation_MediaPost.jpg", alt: "Stagnation media post", caption: "Stagnation" },
-      { type: "image", src: "./img/projects/stagnation/sample-02.jpg", alt: "Project screenshot 2", caption: "Shot 2" }
+      { type: "image", src: "./img/projects/spoopfest/shot1.png" },
+      { type: "image", src: "./img/projects/spoopfest/shot2.png" },
+      { type: "image", src: "./img/projects/spoopfest/shot3.png" },
+      { type: "image", src: "./img/projects/spoopfest/layouts.png", caption: "Layout Design" },
+      { type: "image", src: "./img/projects/spoopfest/Ghost.jpg", caption: "Character Turnaround" },
+      { type: "youtube", youtubeId: "zp3-ATk5ghc", title: "Spoopfest Trailer", caption: "Spoopfest Trailer" }
     ]
   }
 };
@@ -584,3 +592,4 @@ carouselEl.addEventListener("slid.bs.carousel", (event) => {
 modalEl.addEventListener("hidden.bs.modal", () => {
   stopVideos();
 });
+
