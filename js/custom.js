@@ -440,7 +440,7 @@ function renderSlide(item, isActive) {
       <div class="carousel-item ${activeClass}">
         <div class="ratio ratio-16x9">
           <iframe
-            data-src="https://youtube-nocookie.com{item.youtubeId}?rel=0"
+            data-src="https://www.youtube-nocookie.com{item.youtubeId}?rel=0"
             title="${item.title || "YouTube video"}"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowfullscreen></iframe>
