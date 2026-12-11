@@ -18,6 +18,8 @@ window.addEventListener('scroll', () => {
 	}
 });
 
+//Below is for gallery and carosel setups
+
 const html = document.querySelector('html');
 html.setAttribute('data-bs-theme', 'dark');
 
@@ -475,7 +477,7 @@ function renderSlide(item, isActive) {
     </div>`;
 }
 
-//For project gallery
+//For project gallery page
 
 const GALLERIES = {
   stagnation: {
