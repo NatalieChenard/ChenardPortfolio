@@ -531,6 +531,42 @@ const carouselEl = document.getElementById("galleryCarousel");
 const carouselInner = document.getElementById("galleryCarouselInner");
 const galleryModal = bootstrap.Modal.getOrCreateInstance(modalEl);
 
+
+const galleryModalEl = document.getElementById('galleryModal');
+const fullscreenBtn = document.getElementById('galleryFullscreenBtn');
+
+if (galleryModalEl && fullscreenBtn) {
+  fullscreenBtn.addEventListener('click', async () => {
+    try {
+      if (!document.fullscreenElement) {
+        await galleryModalEl.requestFullscreen();
+      } else {
+        await document.exitFullscreen();
+      }
+    } catch (err) {
+      console.error('Fullscreen request failed:', err);
+    }
+  });
+
+  // Update button icon/text when entering or leaving fullscreen (including via Esc key)
+  document.addEventListener('fullscreenchange', () => {
+    const isFullscreen = document.fullscreenElement === galleryModalEl;
+    fullscreenBtn.textContent = isFullscreen ? '🗗' : '⛶';
+    fullscreenBtn.setAttribute(
+      'aria-label',
+      isFullscreen ? 'Exit Fullscreen' : 'Enter Fullscreen'
+    );
+  });
+
+  // Automatically exit browser fullscreen if the Bootstrap modal is closed
+  galleryModalEl.addEventListener('hidden.bs.modal', () => {
+    if (document.fullscreenElement) {
+      document.exitFullscreen().catch(() => {});
+    }
+  });
+}
+
+
 function stopVideos() {
   carouselInner.querySelectorAll("iframe").forEach((iframe) => {
     iframe.removeAttribute("src");

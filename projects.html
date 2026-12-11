@@ -36,7 +36,7 @@
   <nav class="navbar navbar-expand-lg navbar-dark position-absolute top-0 start-0 w-100 z-3 py-0">
     <div class="container-fluid">
       <a class="navbar-brand py-0 ps-lg-3 d-flex align-items-center gap-2" href="index.html">
-        <img src="./img/NC-brandheader.png" width="265" height="120" class="d-inline-block align-top" alt="">
+        <img src="./img/NC-brandheader.png" width="265" height="110" class="d-inline-block align-top" alt="">
       </a>
       <button
         class="navbar-toggler"
@@ -92,8 +92,8 @@
     <div class="container py-5">
       <div class="row justify-content-center g-4">
 
-         <div class="col-sm-6 col-lg-3">
-    <div class="card card-custom box-shadow h-100 overflow-hidden
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="card card-custom box-shadow h-100 overflow-hidden">
             <button type="button" class="btn p-0 border-0 card-gallery-trigger" data-gallery="stagnation" aria-label="Open Stagnation gallery">
               <img src="./img/projects/stagnation/Stagnation_MediaPost.jpg" class="card-img-top" alt="Stagnation">
               <span class="card-gallery-overlay">View gallery</span>
@@ -111,8 +111,9 @@
           </div>
         </div>
 
-         <div class="col-sm-6 col-lg-3">
-    <div class="card card-custom box-shadow h-100 overflow-hidden
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="card card-custom box-shadow h-100 overflow-hidden">
+          
             <button type="button" class="btn p-0 border-0 card-img-link card-gallery-trigger"
                     data-gallery="bygonebugs" aria-label="Bygone Bugs Work">
               <img src="./img/projects/bygonebugs/BygoneBugs.jpg" class="card-img-top card-img-fill" alt="3D Art">
@@ -132,8 +133,8 @@
         </div>
 
 
-         <div class="col-sm-6 col-lg-3">
-    <div class="card card-custom box-shadow h-100 overflow-hidden
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="card card-custom box-shadow h-100 overflow-hidden">
             <button type="button" class="btn p-0 border-0 card-img-link card-gallery-trigger"
                     data-gallery="strandedonlingas" aria-label="Open Projects gallery">
               <img src="./img/projects/lingas/scene1.png" class="card-img-top card-img-fill" alt="Projects">
@@ -149,8 +150,8 @@
           </div>
         </div>
 
-         <div class="col-sm-6 col-lg-3">
-    <div class="card card-custom box-shadow h-100 overflow-hidden
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="card card-custom box-shadow h-100 overflow-hidden">
             <button type="button" class="btn p-0 border-0 card-img-link card-gallery-trigger"
                     data-gallery="spoopfest" aria-label="Open Projects gallery">
               <img src="./img/projects/spoopfest/shot1.png" class="card-img-top card-img-fill" alt="Projects">
@@ -220,21 +221,24 @@
           <!-- Duplicate <div class="col-12 col-md-6">...</div> for more videos -->
         </div>
       </div>
-    </div>
+    
   
 </section>
 
-
+<!----Gallery Modal------>
 <div class="modal fade" id="galleryModal" tabindex="-1" aria-labelledby="galleryModalLabel" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered modal-xl">
-    <div class="modal-content text-white border-0">
-      <div class="modal-header border-secondary">
-        <h5 class="modal-title" id="galleryModalLabel">Gallery</h5>
-        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-      </div>
-      <div class="modal-body p-0">
-        <div id="galleryCarousel" class="carousel slide" data-bs-ride="false">
-          <div class="carousel-inner" id="galleryCarouselInner"></div>
+  <div class="modal-dialog modal-fullscreen">
+    <div class="modal-content text-white border-0 bg-transparent">
+     <div class="modal-header border-secondary">
+  <h5 class="modal-title" id="galleryModalLabel">Gallery</h5>
+  <button type="button" id="galleryFullscreenBtn" class="btn btn-sm btn-outline-light ms-auto me-2" aria-label="Toggle Fullscreen" title="Toggle Fullscreen">
+    ⛶
+  </button>
+  <button type="button" class="btn-close btn-close-white ms-0" data-bs-dismiss="modal" aria-label="Close"></button>
+</div>
+      <div class="modal-body p-0 d-flex align-items-center justify-content-center">
+        <div id="galleryCarousel" class="carousel slide w-100 h-100" data-bs-ride="false">
+          <div class="carousel-inner h-100" id="galleryCarouselInner"></div>
           <button class="carousel-control-prev" type="button" data-bs-target="#galleryCarousel" data-bs-slide="prev">
             <span class="carousel-control-prev-icon" aria-hidden="true"></span>
             <span class="visually-hidden">Previous</span>
@@ -301,7 +305,7 @@
               </li>
 
             </ul>
-             </ul>
+             
           </div>
         </div>
       </div>
