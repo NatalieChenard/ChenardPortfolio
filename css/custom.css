@@ -309,6 +309,25 @@ body {
   color: #65e0ff;
 }
 
+.portfolio-card-img {
+  width: 100%;
+  aspect-ratio: 4 / 5; /* swap to 1 / 1 or 3 / 4 to match your Illustration image */
+  object-fit: cover;
+  display: block;
+}
+.card-custom {
+  --bs-card-title-color: #351d64;
+  color: var(--bs-card-color);
+}
+
+.card-custom .card-title {
+  color: var(--bs-card-title-color);
+}
+
+.card-custom hr {
+  border-color: currentColor;
+  opacity: 0.25;
+}
 
 /* Gallery Lightbox*/
 
