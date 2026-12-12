@@ -26,67 +26,48 @@
 </head>
 
 <body>
- <header class="position-relative overflow-hidden text-white" style="min-height: 35vh;">
-   <div class="position-absolute top-0 start-0 w-100 h-100 overflow-hidden pe-none hero-fade-bottom">
-    <img src="./img/nc-header-01.png" alt="" class="w-100 h-100 object-fit-cover">
-    <div class="position-absolute top-0 start-0 w-100 h-100 bg-dark opacity-50">
-  </div>
-  </div>
-
-  <nav class="navbar navbar-expand-lg navbar-dark position-absolute top-0 start-0 w-100 z-3 py-0">
-    <div class="container-fluid">
-      <a class="navbar-brand py-0 ps-lg-3 d-flex align-items-center gap-2" href="index.html">
-        <img src="./img/NC-brandheader.png" width="265" height="110" class="d-inline-block align-top" alt="">
-      </a>
-      <button
-        class="navbar-toggler"
-        type="button"
-        data-bs-toggle="collapse"
-        data-bs-target="#navbarNavDropdown"
-        aria-controls="navbarNavDropdown"
-        aria-expanded="false"
-        aria-label="Toggle navigation"
-      >
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse justify-content-end pe-3" id="navbarNavDropdown">
-        <ul class="navbar-nav">
-          <li class="nav-item dropdown">
-            <a
-              class="nav-link dropdown-toggle"
-              href="#"
-              role="button"
-              data-bs-toggle="dropdown"
-              aria-expanded="false"
-            >
-              Portfolio
-            </a>
-            <ul class="dropdown-menu dropdown-menu-end">
-              <li><a class="dropdown-item" href="illustration.html">Illustration</a></li>
-              <li><a class="dropdown-item" href="3dart.html">3D Art</a></li>
-              <li><a class="dropdown-item" href="projects.html">Projects</a></li>
-            </ul>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="about.html">About</a>
-          </li>
-          <li class="nav-item">
-            <a
-              class="nav-link"
-              data-bs-toggle="offcanvas"
-              href="#contactOffcanvas"
-              role="button"
-              aria-controls="contactOffcanvas"
-            >
-              Contact
-            </a>
-          </li>
-        </ul>
-      </div>
+  <header class="position-relative text-white" style="min-height: 35vh;">
+    <div class="position-absolute top-0 start-0 w-100 h-100 overflow-hidden pe-none hero-fade-bottom">
+      <img src="./img/nc-header-01.png" alt="" class="w-100 h-100 object-fit-cover">
+      <div class="position-absolute top-0 start-0 w-100 h-100 bg-dark opacity-50"></div>
     </div>
-  </nav>
-</header>
 
+    <nav class="navbar navbar-expand-lg navbar-dark position-absolute top-0 start-0 w-100 z-3 py-2">
+      <div class="container-fluid">
+        <a class="navbar-brand py-0 ps-lg-3 me-2 d-flex align-items-center" href="index.html" style="min-width: 0;">
+          <img src="./img/NC-brandheader.png" alt="Logo" class="navbar-logo img-fluid">
+        </a>
+
+        <button class="navbar-toggler flex-shrink-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse justify-content-end pe-lg-3" id="navbarNavDropdown">
+          <ul class="navbar-nav text-end text-lg-start">
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                Portfolio
+              </a>
+              <ul class="dropdown-menu dropdown-menu-lg-end">
+                <li><a class="dropdown-item" href="illustration.html">Illustration</a></li>
+                <li><a class="dropdown-item" href="3dart.html">3D Art</a></li>
+                <li><a class="dropdown-item" href="projects.html">Projects</a></li>
+              </ul>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="about.html">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" data-bs-toggle="offcanvas" href="#contactOffcanvas" role="button" aria-controls="contactOffcanvas">
+                Contact
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+  
 <main>
    <section>
     <div class="container py-5">
@@ -171,56 +152,60 @@
     </div>
   </section>
 
-  <section aria-labelledby="itch-games-heading">
+ <section aria-labelledby="itch-games-heading">
   <div class="container py-5">
     <div class="row g-5 align-items-start">
+      
       <!-- Left: itch.io games -->
-      <div class="col-12 col-lg-5">
-        <h2 id="itch-games-heading" class="text-center text-lg-start mb-4">Play on itch.io</h2>
-        <div class="row justify-content-center justify-content-lg-start g-4">
-          <div class="col-auto">
-            <iframe
-              title="Stagnation on itch.io"
-              src="https://itch.io/embed/4030952?border_width=0&amp;bg_color=351D64&amp;fg_color=eeeeee&amp;link_color=8BE6FF&amp;border_color=363636"
-              width="206"
-              height="165"
-              style="border: 0;"
-              loading="lazy">
-              <a href="https://vetuscorvus.itch.io/stagnation">
-                Stagnation by VetusCorvus, ApotheounWrath, GhostCandle, Nepetapl, Occastral, Fire-Archer69, HiMESHROOM
-              </a>
+      <div class="col-12 col-lg-6">
+        <h2 id="itch-games-heading" class="text-center text-lg-start mb-4">Video Games</h2>
+        <div class="d-flex flex-wrap justify-content-center justify-content-lg-start gap-3">
+          <div>
+            <h5 class="mb-2">Stagnation</h5>
+            <iframe title="Stagnation on itch.io" src="https://itch.io/embed/4030952?border_width=0&amp;bg_color=351D64&amp;fg_color=eeeeee&amp;link_color=8BE6FF&amp;border_color=363636" width="206" height="165" style="border: 0;" loading="lazy">
+              <a href="https://vetuscorvus.itch.io/stagnation">Stagnation</a>
             </iframe>
           </div>
-          <!-- Duplicate <div class="col-auto">...</div> for each additional itch.io game -->
+
+          <div>
+            <h5 class="mb-2">Stranded on Lingas</h5>
+            <iframe title="Emberlight Ludum Dare 59 on itch.io" src="https://itch.io/embed/4486841?border_width=0&amp;bg_color=351D64&amp;fg_color=eeeeee&amp;link_color=8BE6FF&amp;border_color=363636" width="206" height="165" style="border: 0;" loading="lazy">
+              <a href="https://4farandbeyond.itch.io/emberlight-ludum-dare-59">Emberlight Ludum Dare 59</a>
+            </iframe>
+          </div>
         </div>
       </div>
 
       <!-- Right: Video gallery -->
-      <div class="col-12 col-lg-7" aria-labelledby="video-gallery-heading">
+      <div class="col-12 col-lg-6" aria-labelledby="video-gallery-heading">
   <h2 id="video-gallery-heading" class="text-center text-lg-start mb-4">Videos</h2>
   <div class="row g-4">
-    <div class="col-12 col-md-6">
-      <div class="card box-shadow h-100">
+    <div class="col-12">
+      <!-- Added bg-dark, text-white, and border-0 -->
+      <div class="card box-shadow h-100 bg-secondary text-dark border-0">
         <div class="ratio ratio-16x9 bg-dark rounded-top overflow-hidden">
-          <iframe
-            src="https://www.youtube.com/embed/_Idz7ZVf39c?si=sE0-E9f27D9D3T6S"
-            title="Animation Demo Reel"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin"
-            loading="lazy"
-            allowfullscreen></iframe>
+          <iframe 
+            src="https://www.youtube.com/embed/_Idz7ZVf39c?si=sE0-E9f27D9D3T6S" 
+            title="Animation Demo Reel" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+            referrerpolicy="strict-origin-when-cross-origin" 
+            loading="lazy" 
+            allowfullscreen>
+          </iframe>
         </div>
         <div class="card-body">
-          <h5 class="card-title mb-1">Animation Demo Reel</h5>
-          <p class="card-text small text-body-secondary mb-0">Animated trailer</p>
+          <h4 class="card-title mb-1"><b></b>Animation Demo Reel<b></b></h5>
+          <!-- Replaced text-body-secondary with text-light opacity-75 -->
+          <p class="card-text small opacity-75 mb-0">Samples of work from shorts, progrects and practice.</p>
         </div>
       </div>
     </div>
   </div>
 </div>
-          <!-- Duplicate <div class="col-12 col-md-6">...</div> for more videos -->
-        </div>
-      </div>
+
+    </div>
+  </div>
+</section>
     
   
 </section>

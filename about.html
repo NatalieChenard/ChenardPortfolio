@@ -5,6 +5,8 @@
     <meta charset="UTF-8">
     <!-- Meta tag which helps ensure page adapts to various screen sizes (responsive) -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <!-- Meta tag which helps ensure page adapts to various screen sizes (responsive) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
      <title>Natalie Chenard | Portfolio</title>
     <!-- Icon for browser tab and favourites -->
     <link rel="icon" href="img/ghostcandle_icon.png">
@@ -20,66 +22,48 @@
 </head>
 
 <body>
- <header class="position-relative overflow-hidden text-white" style="min-height: 35vh;">
-   <div class="position-absolute top-0 start-0 w-100 h-100 overflow-hidden pe-none hero-fade-bottom">
-    <img src="./img/nc-header-01.png" alt="" class="w-100 h-100 object-fit-cover">
-    <div class="position-absolute top-0 start-0 w-100 h-100 bg-dark opacity-50">
-  </div>
-  </div>
-
-  <nav class="navbar navbar-expand-lg navbar-dark position-absolute top-0 start-0 w-100 z-3 py-0">
-    <div class="container-fluid">
-      <a class="navbar-brand py-0 ps-lg-3 d-flex align-items-center gap-2" href="index.html">
-        <img src="./img/NC-brandheader.png" width="265" height="120" class="d-inline-block align-top" alt="">
-      </a>
-      <button
-        class="navbar-toggler"
-        type="button"
-        data-bs-toggle="collapse"
-        data-bs-target="#navbarNavDropdown"
-        aria-controls="navbarNavDropdown"
-        aria-expanded="false"
-        aria-label="Toggle navigation"
-      >
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse justify-content-end pe-3" id="navbarNavDropdown">
-        <ul class="navbar-nav">
-          <li class="nav-item dropdown">
-            <a
-              class="nav-link dropdown-toggle"
-              href="#"
-              role="button"
-              data-bs-toggle="dropdown"
-              aria-expanded="false"
-            >
-              Portfolio
-            </a>
-            <ul class="dropdown-menu dropdown-menu-end">
-              <li><a class="dropdown-item" href="illustration.html">Illustration</a></li>
-              <li><a class="dropdown-item" href="3dart.html">3D Art</a></li>
-              <li><a class="dropdown-item" href="projects.html">Projects</a></li>
-            </ul>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="about.html">About</a>
-          </li>
-          <li class="nav-item">
-            <a
-              class="nav-link"
-              data-bs-toggle="offcanvas"
-              href="#contactOffcanvas"
-              role="button"
-              aria-controls="contactOffcanvas"
-            >
-              Contact
-            </a>
-          </li>
-        </ul>
-      </div>
+  <header class="position-relative text-white" style="min-height: 35vh;">
+    <div class="position-absolute top-0 start-0 w-100 h-100 overflow-hidden pe-none hero-fade-bottom">
+      <img src="./img/nc-header-01.png" alt="" class="w-100 h-100 object-fit-cover">
+      <div class="position-absolute top-0 start-0 w-100 h-100 bg-dark opacity-50"></div>
     </div>
-  </nav>
-</header>
+
+    <nav class="navbar navbar-expand-lg navbar-dark position-absolute top-0 start-0 w-100 z-3 py-2">
+      <div class="container-fluid">
+        <a class="navbar-brand py-0 ps-lg-3 me-2 d-flex align-items-center" href="index.html" style="min-width: 0;">
+          <img src="./img/NC-brandheader.png" alt="Logo" class="navbar-logo img-fluid">
+        </a>
+
+        <button class="navbar-toggler flex-shrink-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse justify-content-end pe-lg-3" id="navbarNavDropdown">
+          <ul class="navbar-nav text-end text-lg-start">
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                Portfolio
+              </a>
+              <ul class="dropdown-menu dropdown-menu-lg-end">
+                <li><a class="dropdown-item" href="illustration.html">Illustration</a></li>
+                <li><a class="dropdown-item" href="3dart.html">3D Art</a></li>
+                <li><a class="dropdown-item" href="projects.html">Projects</a></li>
+              </ul>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="about.html">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" data-bs-toggle="offcanvas" href="#contactOffcanvas" role="button" aria-controls="contactOffcanvas">
+                Contact
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+  
 
 <main class="container py-4 py-md-5">
   <div class="row justify-content-center">

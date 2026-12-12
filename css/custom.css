@@ -13,20 +13,18 @@
 
   --bs-primary: #ffffff;
   --bs-primary-rgb: 98, 11, 104;
-  --bs-secondary: #69c4e9;
-  --bs-secondary-rgb: 140, 140, 140; 
+  --bs-secondary: #8BE6FF;
+  --bs-secondary-rgb: 139, 230, 255; 
 
-/* STEP 9: Set default text colour and background colour of the page body */
  /* Default text colour and body background colour */
   --bs-body-color: #ffffff;
   --bs-body-bg: #351d64;
-
-/* STEP 10: Add a few more variables for Bootstrap colour classes, then proceed to index.html for next step */
+  --bs-body-rgb: 53, 29, 100;
 
   /* Overriding other Bootstrap colour classes */
   --bs-dark: #351d64;
-  --bs-dark-rgb: 35, 29, 100;
-  --bs-light: #cae1ff;
+  --bs-dark-rgb: 53, 29, 100;
+  --bs-light: #D2F4FE;
   --bs-light-rgb: 202, 225, 255;
   --bs-info: #ffffff;
   --bs-info-rgb: 140, 140, 140;
@@ -34,7 +32,7 @@
 }
 
 .link-light {
-  color: #59ecff !important;
+  color: #8BE6FF !important;
   text-decoration-color: rgba(226, 232, 240, var(--bs-link-opacity, 1)) !important;
 }
 
@@ -54,17 +52,19 @@ h1, h2, h3, h4, h5, h6,
   font-style: italic;
   font-optical-sizing: auto;
 }
-
-
+h1, h2, .h1, .h2 {
+  color: #8BE6FF;
+  
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.75);
+}
+h5, .h5 {
+  font-family: "Poppins", sans-serif;
+  font-weight: 250;
+  font-style: normal;
+}
 
 /* Font families */
 
-
-.vujahday-script-regular {
-  font-family: "Vujahday Script", cursive;
-  font-weight: 400;
-  font-style: normal;
-}
 
 .poppins-thin {
   font-family: "Poppins", sans-serif;
@@ -230,6 +230,77 @@ h1, h2, h3, h4, h5, h6,
   font-weight: inherit;
 }
 
+/* Responsive logo sizing */
+.navbar-logo {
+  max-width: 170px;
+  height: auto;
+}
+
+@media (min-width: 992px) {
+  .navbar-logo {
+    max-width: 265px;
+  }
+}
+
+/* Translucent top navbar bar & dropdown below lg breakpoint */
+@media (max-width: 991.98px) {
+
+  .navbar-collapse {
+    padding-top: 0.75rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .navbar-collapse .dropdown-menu {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0.375rem;
+    margin-top: 0.5rem;
+    text-align: right;
+  }
+
+  .navbar-collapse .dropdown-item {
+    color: #ffffff;
+    background-color: transparent;
+  }
+
+  .navbar-collapse .dropdown-item:hover,
+  .navbar-collapse .dropdown-item:focus {
+
+    color: #8BE6FF;
+  }
+}
+
+/* Mobile menu styling below lg breakpoint */
+@media (max-width: 991.98px) {
+  .navbar-collapse {
+    background-color: rgba(15, 20, 30, 0.75); /* 75% opacity dark tint */
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 1rem;
+    margin-top: 0.5rem;
+    border-radius: 0.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .navbar-collapse .dropdown-menu {
+    background-color: rgba(255, 255, 255, 0.08); /* Subtle translucent inner box */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0.375rem;
+    margin-top: 0.5rem;
+    text-align: right;
+  }
+
+  .navbar-collapse .dropdown-item {
+    color: #ffffff;
+    background-color: transparent;
+  }
+
+  .navbar-collapse .dropdown-item:hover,
+  .navbar-collapse .dropdown-item:focus {
+    background-color: rgba(255, 255, 255, 0.15);
+    color: #8BE6FF;
+  }
+}
+
 /* Translucent dropdown panel */
 .navbar .dropdown-menu {
   background-color: rgba(57, 44, 94, 0.274);
@@ -330,8 +401,6 @@ body {
 }
 
 /* Gallery Lightbox*/
-
-
 .gallery-item {
   display: block;
 }
@@ -430,6 +499,24 @@ body {
 .lightbox-modal .carousel-control-next {
   right: 1.25rem;
 }
+
+/* Allow pinch-zoom and panning inside the lightbox modal */
+#lightbox-modal .modal-body,
+#lightbox-modal .lightbox-content,
+#lightbox-modal .carousel-inner,
+#lightbox-modal .carousel-item {
+  touch-action: pinch-zoom pan-x pan-y;
+  overflow: auto;
+}
+
+#lightbox-modal img {
+  touch-action: pinch-zoom pan-x pan-y;
+  max-height: 90vh;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
 
 @media (min-width: 1400px) {
   .lightbox-modal .carousel-inner {

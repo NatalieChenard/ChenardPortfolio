@@ -32,6 +32,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const bsModal = new bootstrap.Modal(lightboxModal);
   const modalBody = lightboxModal.querySelector(".lightbox-content");
 
+const carouselEl = document.querySelector('#lightboxCarousel');
+if (carouselEl) {
+  new bootstrap.Carousel(carouselEl, {
+    touch: false
+  });
+}
+
+
   function createCaption (caption) {
     return `<div class="carousel-caption d-none d-md-block">
         <h4 class="m-0">${caption}</h4>
