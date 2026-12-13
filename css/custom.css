@@ -564,8 +564,8 @@ p {
 }
 
 .card-custom {
-  --bs-card-bg: #8BE6FF;
-  --bs-card-color: #000000;
+  --bs-card-bg: #D2F4FE;
+  --bs-card-color: #351d64;
   --bs-card-border-color: rgba(255, 255, 255, 0.12);
 }
 
@@ -580,7 +580,7 @@ p {
 }
 
 .card-container .round {
-	border: 1px solid #03BFCB;
+	border: 1px solid #D2F4FE;
 	border-radius: 50%;
 	padding: 7px;
 }
