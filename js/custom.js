@@ -558,7 +558,7 @@ if (galleryModalEl && fullscreenBtn) {
     }
   });
 
-  // Update button icon/text when entering or leaving fullscreen (including via Esc key)
+
   document.addEventListener('fullscreenchange', () => {
     const isFullscreen = document.fullscreenElement === galleryModalEl;
     fullscreenBtn.textContent = isFullscreen ? '🗗' : '⛶';
@@ -568,7 +568,6 @@ if (galleryModalEl && fullscreenBtn) {
     );
   });
 
-  // Automatically exit browser fullscreen if the Bootstrap modal is closed
   galleryModalEl.addEventListener('hidden.bs.modal', () => {
     if (document.fullscreenElement) {
       document.exitFullscreen().catch(() => {});
