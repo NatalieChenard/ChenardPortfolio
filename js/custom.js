@@ -536,9 +536,12 @@ const GALLERIES = {
   bbo: {
     title: "Buried Beyond Orbit",
     items: [
-      { type: "image", src: "./img/projects/bbo/cube.png" },
-      { type: "image", src: "./img/projects/bbo/player-arms.png" },
-      { type: "image", src: "./img/projects/bbo/sentry-enemy.png" }
+      { type: "image", src: "./img/projects/bbo/player-arms.png", caption: "Tesseract model & material" },
+      { type: "image", src: "./img/projects/bbo/cube.png", caption: "Player model & animations" },
+      { type: "image", src: "./img/projects/bbo/sentry-enemy.png", caption: "Sentry Enemy Model & animations" },
+      { type: "image", src: "./img/projects/bbo/holomaterial.png", caption: "Hologram & light material" },
+      { type: "image", src: "./img/projects/bbo/turbineset.png", caption: "Turbine fan puzzle models" },
+      { type: "image", src: "./img/projects/bbo/turbineset.png", caption: "Worm Material" }
     ]
   }
 

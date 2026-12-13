@@ -156,7 +156,7 @@
       <div class="project-slide">
         <div class="card card-custom box-shadow h-100 overflow-hidden">
           <button type="button" class="btn p-0 border-0 card-img-link card-gallery-trigger" data-gallery="bbo" aria-label="Open Projects gallery">
-            <img src="./img/projects/spoopfest/shot1.png" class="card-img-top card-img-fill" alt="Projects">
+            <img src="./img/projects/bbo/player-arms.png" class="card-img-top card-img-fill" alt="Projects">
             <span class="card-gallery-overlay">View gallery</span>
           </button>
           <div class="card-body flex-grow-0">
@@ -324,32 +324,82 @@
   </div>
 </footer>
 
-
+<!---Slider--->
 <script>
-  const slider = document.getElementById('projectSlider');
-  const prevBtn = document.getElementById('projectPrev');
-  const nextBtn = document.getElementById('projectNext');
+  document.addEventListener('DOMContentLoaded', () => {
+    const slider = document.getElementById('projectSlider');
+    const prevBtn = document.getElementById('projectPrev');
+    const nextBtn = document.getElementById('projectNext');
 
-  function getScrollStep() {
-    const slide = slider.querySelector('.project-slide');
-    return slide ? slide.offsetWidth + 24 : 300;
-  }
+    if (!slider || !prevBtn || !nextBtn) return;
 
-  nextBtn.addEventListener('click', () => {
-    const maxScroll = slider.scrollWidth - slider.clientWidth;
-    if (slider.scrollLeft >= maxScroll - 5) {
-      slider.scrollTo({ left: 0, behavior: 'smooth' });
-    } else {
-      slider.scrollBy({ left: getScrollStep(), behavior: 'smooth' });
+    function getScrollStep() {
+      const slide = slider.querySelector('.project-slide');
+      if (!slide) return 300;
+      const gap = parseFloat(getComputedStyle(slider).columnGap || getComputedStyle(slider).gap) || 24;
+      return slide.offsetWidth + gap;
     }
-  });
 
-  prevBtn.addEventListener('click', () => {
-    if (slider.scrollLeft <= 5) {
-      slider.scrollTo({ left: slider.scrollWidth, behavior: 'smooth' });
-    } else {
-      slider.scrollBy({ left: -getScrollStep(), behavior: 'smooth' });
+    function wrapScroll(targetLeft) {
+      slider.style.scrollSnapType = 'none';
+      slider.style.scrollBehavior = 'auto';
+      slider.scrollLeft = targetLeft;
+      requestAnimationFrame(() => {
+        slider.style.scrollBehavior = '';
+        slider.style.scrollSnapType = '';
+      });
     }
+
+    // Button Clicks
+    nextBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const maxScroll = slider.scrollWidth - slider.clientWidth;
+      if (maxScroll <= 0) return;
+
+      if (Math.ceil(slider.scrollLeft) >= maxScroll - 10) {
+        wrapScroll(0);
+      } else {
+        slider.scrollBy({ left: getScrollStep(), behavior: 'smooth' });
+      }
+    });
+
+    prevBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const maxScroll = slider.scrollWidth - slider.clientWidth;
+      if (maxScroll <= 0) return;
+
+      if (slider.scrollLeft <= 10) {
+        wrapScroll(maxScroll);
+      } else {
+        slider.scrollBy({ left: -getScrollStep(), behavior: 'smooth' });
+      }
+    });
+
+    // Touch Swipe Looping on Mobile/Tablet
+    let touchStartX = 0;
+    let startScrollLeft = 0;
+
+    slider.addEventListener('touchstart', (e) => {
+      touchStartX = e.touches[0].clientX;
+      startScrollLeft = slider.scrollLeft;
+    }, { passive: true });
+
+    slider.addEventListener('touchend', (e) => {
+      const touchEndX = e.changedTouches[0].clientX;
+      const swipeDistance = touchStartX - touchEndX; // Positive = swiped left (next), Negative = swiped right (prev)
+      const maxScroll = slider.scrollWidth - slider.clientWidth;
+
+      if (maxScroll <= 0 || Math.abs(swipeDistance) < 40) return; // Ignore tiny accidental taps
+
+      // Swiped left while already at the last card -> jump to start
+      if (swipeDistance > 0 && Math.ceil(startScrollLeft) >= maxScroll - 10) {
+        wrapScroll(0);
+      }
+      // Swiped right while already at the first card -> jump to end
+      else if (swipeDistance < 0 && startScrollLeft <= 10) {
+        wrapScroll(maxScroll);
+      }
+    }, { passive: true });
   });
 </script>
 
