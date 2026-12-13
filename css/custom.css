@@ -585,6 +585,73 @@ p {
 	padding: 7px;
 }
   
+/* Horizontal Slider Track */
+.project-slider {
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin; /* Clean scrollbar in Firefox */
+}
+
+/* Responsive Card Sizing (Matches 1 / 2 / 4 columns with 1.5rem gap) */
+.project-slide {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+}
+
+@media (min-width: 576px) {
+  .project-slide {
+    flex: 0 0 calc(50% - 0.75rem);
+  }
+}
+
+@media (min-width: 992px) {
+  .project-slide {
+    flex: 0 0 calc(25% - 1.125rem);
+  }
+}
+
+/* Previous / Next Arrow Buttons */
+.slider-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: #D2F4FE;
+  color: #0b192c;
+  border: none;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.slider-btn:hover {
+  background-color: #8BE6FF;
+  color: #0b192c;
+}
+
+.slider-prev { left: 0; }
+.slider-next { right: 0; }
+
+/* Horizontal Slider Track (Scrollbar Hidden) */
+.project-slider {
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;    /* Hides scrollbar in Firefox */
+  -ms-overflow-style: none; /* Hides scrollbar in IE/Edge */
+}
+
+.project-slider::-webkit-scrollbar {
+  display: none;            /* Hides scrollbar in Chrome, Safari, and Opera */
+}
+
 /* Skill boxes */
 
 .skills {
@@ -787,6 +854,14 @@ p {
 .card-gallery-trigger:hover .card-gallery-overlay,
 .card-gallery-trigger:focus-visible .card-gallery-overlay {
   opacity: 1;
+}
+
+/* Overlap Project Cards onto Header Image */
+#projectSlider {
+  padding-top: 1.5rem;    /* Gives room for translateY(-15px) lift */
+  padding-bottom: 2.5rem; /* Gives room for the 40px hover drop shadow */
+  margin-top: -1.5rem;    /* Keeps the cards in their exact original vertical position */
+  margin-bottom: -1rem;
 }
 
 #galleryCarousel .carousel-item img {

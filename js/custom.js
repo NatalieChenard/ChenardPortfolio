@@ -532,7 +532,16 @@ const GALLERIES = {
       { type: "image", src: "./img/projects/spoopfest/Ghost.jpg", caption: "Character Turnaround" },
       { type: "youtube", youtubeId: "zp3-ATk5ghc", title: "Spoopfest Trailer", caption: "Spoopfest Trailer" }
     ]
+  },
+  bbo: {
+    title: "Buried Beyond Orbit",
+    items: [
+      { type: "image", src: "./img/projects/bbo/cube.png" },
+      { type: "image", src: "./img/projects/bbo/player-arms.png" },
+      { type: "image", src: "./img/projects/bbo/sentry-enemy.png" }
+    ]
   }
+
 };
 
 const modalEl = document.getElementById("galleryModal");
