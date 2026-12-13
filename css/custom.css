@@ -609,13 +609,156 @@ p {
 	padding: 7px;
 }
 
-  /* Profile Pic*/
-
-  .profile-avatar {
+/* Profile Pic */
+.profile-avatar {
   width: clamp(180px, 28vw, 350px);
   aspect-ratio: 1 / 1;
-  border: 9px solid #94e6ff;
+  border: 9px solid #D2F4FE;
+  border-radius: 1rem;
+  transform: rotate(-3deg);
+  transition: transform 0.25s ease;
+  display: block;
 }
+
+.profile-avatar-wrapper {
+  position: relative;
+  z-index: 2;
+  margin-bottom: -2rem; /* Mobile: overlaps top center of card */
+}
+
+
+.profile-avatar:hover {
+  transform: rotate(0deg) scale(1.02);
+}
+
+.hello-tooltip {
+  position: absolute;
+  top: -1rem;
+  right: 0.75rem;
+  background-color: #351d64;
+  color: #8BE6FF;
+  border: 2px solid #8BE6FF;
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  font-style: italic;
+  font-size: 1rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(8px) scale(0.9) rotate(4deg);
+  transition: opacity 0.2s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  z-index: 3;
+}
+
+/* Little speech-bubble pointer */
+.hello-tooltip::after {
+  content: "";
+  position: absolute;
+  bottom: -7px;
+  left: 22px;
+  border-width: 7px 7px 0;
+  border-style: solid;
+  border-color: #8BE6FF transparent transparent;
+}
+
+.profile-avatar-wrapper:hover .hello-tooltip {
+  opacity: 1;
+  transform: translateY(0) scale(1) rotate(4deg);
+}
+
+@media (min-width: 768px) {
+  .profile-avatar-wrapper {
+    margin-bottom: 0;
+    margin-right: -2.5rem;
+  }
+}
+
+/* About Section */
+
+.about-card {
+  background-color: #D2F4FE;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(1, 11, 14, 0.25);
+  color: #351d64;
+  position: relative;
+  z-index: 1;
+  padding-top: 3rem !important; /* Keeps mobile text clear of the overlapping bottom edge */
+}
+
+@media (min-width: 768px) {
+  .profile-avatar {
+    margin-bottom: 0;
+    margin-right: -2.5rem; /* Overlaps left edge of card on desktop */
+  }
+
+  .about-card {
+    padding-top: 3rem !important;
+    padding-left: 4rem !important; /* Keeps desktop text clear of the overlapping right edge */
+  }
+}
+
+.about-card h1,
+.about-card h2,
+.about-card .brand-heading {
+  text-shadow: none;
+}
+.about-card .brand-heading {
+  color: #351d64;
+}
+
+
+/* About Card Accordion */
+#aboutAccordion {
+  width: 100%;
+  max-width: 600px; /* Must be smaller than the card's inner width to visibly center */
+  margin-left: auto;
+  margin-right: auto;
+  border-radius: 1rem;
+  overflow: hidden;
+  border: 1px solid rgba(53, 29, 100, 0.25);
+
+  --bs-accordion-bg: #D2F4FE;
+  --bs-accordion-color: #351d64;
+  --bs-accordion-border-color: rgba(53, 29, 100, 0.2);
+  --bs-accordion-border-radius: 1rem;
+  --bs-accordion-inner-border-radius: calc(1rem - 1px);
+  --bs-accordion-btn-color: #351d64;
+  --bs-accordion-btn-bg: transparent;
+  --bs-accordion-active-color: #351d64;
+  --bs-accordion-active-bg: rgba(53, 29, 100, 0.08);
+  --bs-accordion-btn-focus-box-shadow: none;
+}
+
+#aboutAccordion .accordion-button,
+#aboutAccordion .accordion-body,
+#aboutAccordion .accordion-body p,
+#aboutAccordion .accordion-body small,
+#aboutAccordion .accordion-body h3 {
+  color: #351d64 !important;
+  font-style: normal;
+  text-shadow: none;
+}
+
+/* Contact Button */
+
+.btn-custom {
+  --bs-btn-color: #0b192c;           /* Dark text for contrast */
+  --bs-btn-bg: #8BE6FF;              /* Main button color */
+  --bs-btn-border-color: #8BE6FF;
+  
+  --bs-btn-hover-color: #0b192c;
+  --bs-btn-hover-bg: #6cd6f5;        /* Slightly darker on hover */
+  --bs-btn-hover-border-color: #6cd6f5;
+  
+  --bs-btn-active-color: #0b192c;
+  --bs-btn-active-bg: #54c7e8;       /* Darker when clicked */
+  --bs-btn-active-border-color: #54c7e8;
+}
+
+
 
 /* Project Gallery Specific */
 

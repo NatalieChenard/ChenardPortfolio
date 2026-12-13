@@ -66,43 +66,113 @@
   
 
 <main class="container py-4 py-md-5">
-  <div class="row justify-content-center">
-    <div class="col-md-10">
-      <div class="d-flex flex-column flex-md-row align-items-center gap-4 gap-md-5">
-        <img
-          class="img-fluid rounded-circle flex-shrink-0 object-fit-cover profile-avatar"
-          src="./img/Natalie_GhostCandle.jpg"
-          alt="Natalie Chenard"
-        >
-        <div>
-  <h1 class="brand-heading">Natalie Chenard</h1>
-  <p class="mb-3">Natalie Chenard is a Canadian artist based in Ontario who has been actively freelancing in illustration for the past 10 years.</p>
-  <div class="skills">
-    <h2 class="h5">Skills</h2>
-    <ul class="mb-0">
-      <li>Illustration</li>
-      <li>3D Modelling</li>
-      <li>Graphic Design</li>
-      <li>Animation</li>
-      <li>Project Management</li>
-    </ul>
+ <div class="row justify-content-center">
+  <div class="col-md-10">
+    <div class="d-flex flex-column flex-md-row align-items-center align-items-md-start">
+  
+  <div class="profile-avatar-wrapper flex-shrink-0">
+    <img
+      class="img-fluid object-fit-cover profile-avatar shadow"
+      src="./img/Natalie_GhostCandle.jpg"
+      alt="Natalie Chenard"
+    >
+    <span class="hello-tooltip" aria-hidden="true">Hello!</span>
   </div>
-  <div class="skills mt-1">
-    <h2 class="h5">Software</h2>
-    <ul class="mb-0">
-      <li>Unreal Engine</li>
-      <li>Unity</li>
-      <li>Photoshop</li>
-      <li>Blender</li>
-      <li>Clip Studio Paint</li>
-    </ul>
-  </div>
-</div>
-      </div>
+
+      <!-- ABOUT ME CARD -->
+      <div class="about-card p-4 p-md-5 rounded-4 shadow w-100">
+        <h1 class="brand-heading">About Me</h1>
+  <p class="mb-3" style="text-indent: 40px;">I'm a Canadian artist based in Ontario who has been actively freelancing in illustration for the past 10 years.</p>
+  <p style="text-indent: 40px;">I enjoy media arts of many kinds, having studied in tradition and digital art, as well as creative applications in illustration, graphic design, animation and games.</p>
+  <p style="text-indent: 40px;">I always come back to video games as it is a creative field that can make use of all the skills and interests I have developed over the years. When not making games, you can find me playing TTRPGs, and producing live streams for channels.</p>
+
+  <div class="text-center mt-3">
+    <p class="mb-2"><b>Reach out for any freelance opportunities!</b><br>
+    ghost.cande.studio@gmail.com</p>
+    <button class="btn btn-custom" type="button" data-bs-toggle="offcanvas" data-bs-target="#contactOffcanvas" aria-controls="contactOffcanvas">
+      Contact Me
+    </button>
+
+        <div class="skills">
+          <h2 class="h5"><b>Skills</b></h2>
+          <ul class="mb-0">
+            <li>Illustration</li>
+            <li>3D Modelling</li>
+            <li>Graphic Design</li>
+            <li>Animation</li>
+            <li>Project Management</li>
+          </ul>
+        </div>
+
+        <div class="skills mt-1">
+          <h2 class="h5"><b>Software</b></h2>
+          <ul class="mb-0">
+            <li>Unreal Engine</li>
+            <li>Unity</li>
+            <li>Photoshop</li>
+            <li>Blender</li>
+            <li>Clip Studio Paint</li>
+          </ul>
+        </div>
+
+        <!-- ACCORDION INSIDE ABOUT ME CARD -->
+        <div class="accordion mt-4 mx-auto" id="aboutAccordion">
+          
+          <!-- Experience -->
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="headingExperience">
+              <button class="accordion-button collapsed fw-bold px-3 py-2" type="button" data-bs-toggle="collapse" data-bs-target="#collapseExperience" aria-expanded="false" aria-controls="collapseExperience">
+                Experience
+              </button>
+            </h2>
+            <div id="collapseExperience" class="accordion-collapse collapse" aria-labelledby="headingExperience" data-bs-parent="#aboutAccordion">
+              <div class="accordion-body px-3 pt-1 pb-3">
+                <div class="mb-3">
+                  <h3 class="h6 fw-bold mb-0">Freelance Illustrator &amp; Concept Artist</h3>
+                  <small class="opacity-75">2016 – Present</small>
+                  <p class="mb-0 mt-1 small">Created character illustrations, book covers, and visual assets for independent games and TTRPG publications.</p>
+                </div>
+                <div>
+                  <h3 class="h6 fw-bold mb-0">3D Artist &amp; Game Designer</h3>
+                  <small class="opacity-75">2025 – Present</small>
+                  <p class="mb-0 mt-1 small">Built 3D environments, props, and interactive prototypes in Blender, Unity, and Unreal Engine.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Education -->
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="headingEducation">
+              <button class="accordion-button collapsed fw-bold px-3 py-2" type="button" data-bs-toggle="collapse" data-bs-target="#collapseEducation" aria-expanded="false" aria-controls="collapseEducation">
+                Education
+              </button>
+            </h2>
+            <div id="collapseEducation" class="accordion-collapse collapse" aria-labelledby="headingEducation" data-bs-parent="#aboutAccordion">
+              <div class="accordion-body px-3 pt-1 pb-3">
+                <div class="mb-2">
+                  <h3 class="h6 fw-bold mb-0">Game Design &amp; Simulation</h3>
+                  <small class="opacity-75">Georgian College • 2027</small>
+                </div>
+                <div class="mb-2">
+                  <h3 class="h6 fw-bold mb-0">Animation</h3>
+                  <small class="opacity-75">Seneca College • 2019</small>
+                </div>
+                 <div class="mb-2">
+                  <h3 class="h6 fw-bold mb-0">Game Art and Design</h3>
+                  <small class="opacity-75">Centennial College • 2012</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div> <!-- END ACCORDION -->
+
+      </div> <!-- END ABOUT ME CARD -->
 
     </div>
   </div>
-
+</div>
 
      
  <!-- BACK TO TOP BUTTON -->
