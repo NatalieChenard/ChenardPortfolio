@@ -541,7 +541,7 @@ const GALLERIES = {
       { type: "image", src: "./img/projects/bbo/sentry-enemy.png", caption: "Sentry Enemy Model & animations" },
       { type: "image", src: "./img/projects/bbo/holomaterial.png", caption: "Hologram & light material" },
       { type: "image", src: "./img/projects/bbo/turbineset.png", caption: "Turbine fan puzzle models" },
-      { type: "image", src: "./img/projects/bbo/turbineset.png", caption: "Worm Material" }
+      { type: "image", src: "./img/projects/bbo/wormmaterial.png", caption: "Worm Material" }
     ]
   }
 
